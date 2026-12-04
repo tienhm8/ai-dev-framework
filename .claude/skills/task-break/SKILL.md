@@ -84,4 +84,4 @@ Each bullet in the raw is one requirement: use the SRS code if there is one; oth
 
 ## Handoff
 Report: number of requirements / tasks, number of `Blocked` tasks and the question blocking each, uncovered requirements, work belonging to other screens, assumptions used, sources not read.
-Tasks stay `Proposed` or `Blocked`: AI does not set `Ready`/`Approved`. An authorized person (Tech Lead / PO) confirms priority, estimate, and dependencies before a plan or code.
+Tasks are `Proposed` or `Blocked`.

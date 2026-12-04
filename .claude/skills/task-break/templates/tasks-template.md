@@ -7,9 +7,6 @@
 | Reference prototype | `docs/inputs/<file>.html#<screen code>` or "Không" |
 | Additional reading | Images, ref `DS-xx`, raws of referenced screens, 9.2, context |
 | Sources not read | Name the empty or missing files, or "Không" |
-| Created | |
-| Confirmed by | |
-| Status | Draft |
 
 ## 1. Open questions and assumptions
 | # | Source (`file · Dòng N`) | Issue / conflict | Proposal (pending BA confirmation) | Blocked tasks | Answered by |
@@ -25,7 +22,7 @@ Assumptions used (non-blocking):
 | EPIC-<code> | | | <screen name> | | | | | Proposed |
 | TASK-<code>-01 | EPIC-<code> | DB | | Dòng N | | Not estimated | | Proposed |
 
-Layer: `DB` / `BE` / `FE` / `Test` / `Khác`. Status: `Proposed` / `Blocked (Qn)` / `Superseded` (AI never sets `Ready`).
+Layer: `DB` / `BE` / `FE` / `Test` / `Khác`. Status: `Proposed` / `Blocked (Qn)` / `Superseded`.
 
 ## 3. Other-screen dependencies
 Work that belongs to a navigation target screen: do not issue IDs here.
