@@ -1,61 +1,62 @@
 # Pull Request
 
-> The PR author fills this in before requesting review. If a required section (*) is missing, the reviewer returns the PR without reviewing the code. For a section that does not apply, write "Không" with a short reason; do not delete the section. PR creation procedure: [pr-create](../SKILL.md). Hard limits: [git-workflow rule](../../../rules/git-workflow.md).
+> Tác giả PR điền đầy đủ trước khi yêu cầu review. Thiếu mục bắt buộc (*) thì người review trả PR lại mà không xem code. Mục nào không áp dụng thì ghi "Không" kèm lý do ngắn, không xóa mục. Quy trình tạo PR: [pr-create](../SKILL.md). Giới hạn cứng: [git-workflow rule](../../../rules/git-workflow.md).
 
-## 1. Problem and goal (*)
+## 1. Vấn đề và mục tiêu (*)
 - Task / Issue (`TASK-ID`):
-- Related requirement / User Story / AC:
-- Design reference (ADR, design):
-- Development handoff package (link or paste; if the PR is by AI):
-- Problem being solved (for a bug, how to reproduce):
+- Yêu cầu / User Story / AC liên quan:
+- Tài liệu thiết kế (ADR, thiết kế):
+- Gói bàn giao phát triển (link hoặc dán; nếu PR do AI tạo):
+- Vấn đề cần giải quyết (với lỗi: cách tái hiện):
 
-## 2. Change type (*)
-- [ ] Behavior change (feature / bug fix)
-- [ ] Refactor only (external behavior unchanged)
-- [ ] Other:
+## 2. Loại thay đổi (*)
+- [ ] Thay đổi hành vi (tính năng / sửa lỗi)
+- [ ] Chỉ refactor (hành vi bên ngoài không đổi)
+- [ ] Khác:
 
-## 3. Impact (*)
+## 3. Tác động (*)
 
-| Item | Có/Không | Details |
+| Hạng mục | Có/Không | Chi tiết |
 |---|---|---|
-| Data / schema / migration | | Tables, data volume, table locks, backward compatible with running code? |
-| API / contract with callers | | Breaking change? |
-| Job / background task / message / event | | Idempotent on rerun? |
-| Cache | | Key, TTL, when invalidated |
-| Configuration / environment variables | | Values set for every environment? |
-| Authentication / authorization / sensitive data | | Data classification level |
-| New dependency | | Reason |
+| Dữ liệu / schema / migration | | Bảng nào, lượng dữ liệu, khóa bảng, có tương thích ngược với code đang chạy không? |
+| API / hợp đồng với bên gọi | | Có thay đổi phá vỡ không? |
+| Job / tác vụ nền / message / event | | Chạy lại có idempotent không? |
+| Cache | | Key, TTL, khi nào bị xóa |
+| Cấu hình / biến môi trường | | Đã đặt giá trị cho mọi môi trường chưa? |
+| Xác thực / phân quyền / dữ liệu nhạy cảm | | Mức phân loại dữ liệu |
+| Dependency mới | | Lý do |
 
-## 4. Scope (*)
-- In scope:
-- Out of scope (deliberately not done):
+## 4. Phạm vi (*)
+- Trong phạm vi:
+- Ngoài phạm vi (cố ý không làm):
 
-## 5. Testing (*)
-AI PR: reference the handoff package; do not copy it. PR by a person: fill in below.
-- Tests added/changed, tagged with AC IDs:
-- Commands run and results (passed / failed / skipped), or CI link:
-- Manual testing / screenshots (if there is UI):
+## 5. Kiểm thử (*)
+PR do AI tạo: dẫn chiếu gói bàn giao, không chép lại. PR do người làm: điền bên dưới.
+- Test đã thêm/sửa, gắn mã AC:
+- Lệnh đã chạy và kết quả (passed / failed / skipped), hoặc link CI:
+- Kiểm thử thủ công / ảnh chụp màn hình (nếu có giao diện):
+- Kiểm tra chưa chạy và lý do:
 
 ```text
 ```
 
-## 6. Risk and rollout
-- Risk level: Low / Medium / High
-- Deploy order (code first or migration first), feature flag:
-- Rollback method:
-- Post-deploy monitoring (log, metric, alert):
+## 6. Rủi ro và triển khai
+- Mức rủi ro: Thấp / Trung bình / Cao
+- Thứ tự triển khai (code trước hay migration trước), feature flag:
+- Cách rollback:
+- Theo dõi sau triển khai (log, metric, alert):
 
-## 7. What the reviewer should look at closely
-AI PR: reference the handoff package. PR by a person: high-risk parts, tricky logic, deviations from the design.
+## 7. Điểm người review cần xem kỹ
+PR do AI tạo: dẫn chiếu gói bàn giao. PR do người làm: phần rủi ro cao, logic phức tạp, chỗ lệch so với thiết kế.
 
-## 8. PR author checklist
-- [ ] I reread the diff myself; no out-of-scope files, debug code, or secrets.
-- [ ] Build, lint, and tests ran; results are in section 5.
-- [ ] Related documents are updated.
-- [ ] PR size is reasonable; if large, the reason is stated (generated code, bulk rename) or it has been split.
+## 8. Checklist của tác giả PR
+- [ ] Tôi đã tự đọc lại diff; không có file ngoài phạm vi, code debug hay secret.
+- [ ] Đã chạy build, lint và test; kết quả nằm ở mục 5.
+- [ ] Tài liệu liên quan đã được cập nhật.
+- [ ] Kích thước PR hợp lý; nếu lớn thì nêu lý do (code sinh tự động, đổi tên hàng loạt) hoặc đã tách.
 
-## 9. Ghi nhận việc AI hỗ trợ (AI assistance disclosure, if AI was used)
-- What the AI did:
-- Files/areas the AI looked at:
-- Known limitations:
-- Verified by:
+## 9. Ghi nhận việc AI hỗ trợ (nếu có dùng AI)
+- AI đã làm gì:
+- Tệp/khu vực AI đã xem:
+- Hạn chế đã biết:
+- Người xác nhận:
