@@ -1,0 +1,29 @@
+# Dự án thực tế nằm ngoài framework (mỗi project có repo riêng); giữ lại thư mục
+projects/*
+!projects/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+# Ví dụ: bytecode do hook chạy (skill-router.py) sinh ra; đã được 2 dòng trên bao phủ
+.claude/hooks/__pycache__/
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets và cấu hình cục bộ
+.env
+.env.*
+.claude/settings.local.json
+CLAUDE.local.md
+.claude/worktrees/
+
+# File tạm của Excel/LibreOffice
+~$*
+.~lock.*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
