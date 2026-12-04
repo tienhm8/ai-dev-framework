@@ -21,7 +21,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = ROOT / "templates"
 SLUG_PATTERN = r"[A-Za-z0-9][A-Za-z0-9_-]*"
-DOC_DIRS = ("docs/inputs", "docs/outputs/raws/assets", "docs/outputs/tasks", "docs/outputs/context", "docs/plans")
+DOC_DIRS = ("docs/inputs", "docs/outputs/raws/assets", "docs/outputs/tasks", "docs/outputs/context", "docs/outputs/designs")
 
 
 def load_sync_framework():

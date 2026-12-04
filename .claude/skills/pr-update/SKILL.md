@@ -22,7 +22,7 @@ Description template: [pull-request-template.md](../pr-create/templates/pull-req
 
 ## A. Update the description
 1. Save the current body to a temp file outside the repo (`mktemp`) so it can be restored.
-2. Find what changed since the body was written: commits (`git log <base>..HEAD --oneline`), files (`git diff <base>...HEAD --stat`), the plan or tasks, and the checks.
+2. Find what changed since the body was written: commits (`git log <base>..HEAD --oneline`), files (`git diff <base>...HEAD --stat`), the task, and the checks.
 3. Rewrite the sections that are now wrong, **keeping every heading**: scope and impact (section 3), scope (4), tests (5), risk and deployment (6), and the AI-assistance note (9). A section that does not apply says "Không" with a short reason; never delete it.
 4. Test evidence is for the **current head**: command, result, environment, or a CI link for that commit. Evidence from an older commit is marked as such; do not carry it over silently. Rerun checks in read-only form if the body needs them, and list what was not run. The reviewer returns a PR whose evidence is not on the current head.
 5. Title keeps the form `<TASK-ID>: <summary>`. No secrets, personal data, real data, or AI attribution line outside section 9.

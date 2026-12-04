@@ -34,7 +34,7 @@ python3 scripts/sync-framework.py projects/fin-acc --apply
 ## init-project.py
 
 Creates `projects/<slug>/` containing: `CLAUDE.md`, `project.yaml` (generated from `templates/`), the `docs/` tree
-(`inputs`, `outputs/{raws,tasks,context}`, `plans`), the `docs/outputs/context/*.md` files, and
+(`inputs`, `outputs/{raws,tasks,context,designs}`), the `docs/outputs/context/*.md` files, and
 `.claude/` (synced from the framework).
 
 The script **does not create, clone, or link code repos**. Each project takes part in BE only, FE only, or both,

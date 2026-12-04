@@ -21,7 +21,7 @@ Description the author must fill in: [pull-request-template.md](../pr-create/tem
 2. **Entry gate**: if anything is missing, **return the PR/MR without reviewing the code** and list what is missing.
    - The "Entry check" section of the `code-review` skill (loaded together) is the only source for what the description must contain; check it against the template's required sections (*).
    - PR/MR only: the title has the form `<TASK-ID>: <summary>`; it is no longer Draft.
-3. Compare with the SRS/AC/task (`docs/inputs`, `docs/plans`, `docs/outputs/tasks`): is the change in scope, and does anything fall outside it?
+3. Compare with the SRS/AC/task (`docs/inputs`, `docs/outputs/raws`, `docs/outputs/tasks`): is the change in scope, and does anything fall outside it?
 4. Go through the diff with the `code-review` procedure and its backend/frontend checklist, and record the results in `code-review-checklist.md`: correctness, design, reliability/performance, testing, security & data, API/DB compatibility, rollback. Each finding has a severity (Critical/High/Medium/Low/Info), a `file:line` location, a scenario, and a recommendation.
 5. Check for forbidden content: rules/skills/workflow/CI mixed into a feature PR; secrets or real data; `--no-verify`; rewritten history; a `Co-Authored-By` or AI attribution line in a commit or the description.
 6. Write the result per `review-report.md` (save it to `docs/outputs/reviews/PR-<n>-review.md` if the project has that folder; otherwise print it).

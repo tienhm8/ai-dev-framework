@@ -1,6 +1,6 @@
 # Migration plan: <screen code / task> <change summary>
 
-Place under `### 3.1 DB` of `docs/plans/plan_<code>_be_db.md` (as "Migration"), then copy the deploy order and rollback to section 7 of the plan.
+Write this to `docs/outputs/designs/db_<code>.md`, under a "Migration" heading after the design.
 
 | Field | Value |
 |---|---|

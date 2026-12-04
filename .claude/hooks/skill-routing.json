@@ -57,7 +57,7 @@
       "engine": true,
       "notes": [
         "Add `db-migration` only when changing a schema or backfilling existing data.",
-        "If the prompt includes an SRS raw file (docs/outputs/raws/scr_*_raw.md), write the design to docs/plans/plan_<screen code>_be_db.md."
+        "If the prompt includes an SRS raw file (docs/outputs/raws/scr_*_raw.md), write the design to docs/outputs/designs/db_<screen code>.md."
       ]
     },
     {
@@ -66,16 +66,6 @@
       "segment": true,
       "skills": ["task-break"],
       "notes": ["The argument is a path or just the file name of a scr_*_raw.md (look in docs/outputs/raws/), after `task:break ` or `task:break:`; if missing, wrong, or matching several files, ask the user; do not guess."]
-    },
-    {
-      "id": "plan",
-      "pattern": "(?:{HEAD}|{LINE}|{SEP})plan\\s*:|(?<![\\w])(?:lập|viết|tạo|làm|soạn|create|write)\\s+(?:implementation\\s+)?plan\\b|(?<![\\w])(?:kế\\s+hoạch\\s+triển\\s+khai|implementation\\s+plan)(?![\\w])",
-      "segment": true,
-      "skills": ["plan"],
-      "notes": [
-        "Plan only: write docs/plans/plan_<screen code>_be_db.md or _fe.md; no code, no branch, no commit.",
-        "The argument is a tasks file (docs/outputs/tasks/scr_*_tasks.md) or TASK-<code>-<NN>; if missing, wrong, or ambiguous, ask the user; do not guess."
-      ]
     },
     {
       "id": "pr:update",
@@ -116,7 +106,7 @@
       "pattern": "(?:{HEAD}|{LINE}|{SEP})(?:code|implement)\\s*:\\s*(?=TASK-)|(?<![\\w])(?:implement|triển\\s+khai|làm|code)\\s+TASK-[\\w.]+-\\d+",
       "segment": true,
       "skills": ["code-generation"],
-      "notes": ["Read the task (docs/outputs/tasks/) and the plan (docs/plans/) first; if there is no plan, stop and suggest `plan: <tasks file>`. Load `be` / `fe` / `db-design` by the task's layer."]
+      "notes": ["Read the task (docs/outputs/tasks/) first; if it has a Block line, stop and report it. Load `be` / `fe` / `db-design` by the task's layer."]
     },
     {
       "id": "gitflow",
