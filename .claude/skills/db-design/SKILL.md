@@ -1,18 +1,18 @@
 ---
 name: db-design
-description: "Design the database schema for one task or screen from SRS invariants and real queries: tables, columns, constraints, indexes, data scope, volume, and what already exists, written to docs/plans/plan_<code>_be_db.md. Use when the user types db: or database:, or asks to design tables. Designs only; changing existing data goes to db-migration."
+description: "Design the database schema for one task or screen from SRS invariants and real queries: tables, columns, constraints, indexes, data scope, volume, and what already exists, written to docs/outputs/designs/db_<code>.md. Use when the user types db: or database:, or asks to design tables. Designs only; changing existing data goes to db-migration."
 ---
 
 # Skill: db-design
 
-Triggered by `db:` / `database:`. Produces a **design**: no model, no migration file, no SQL run against any database. Writing the model and migration files for an approved design is `code-generation` (`code: TASK-…`), which loads this skill again for the contract. If the user types `db: TASK-…` and the plan already holds an approved design, load `code-generation` instead of redesigning. Hard limits: [git-workflow.md](../../rules/git-workflow.md); how to report checks: [validation-evidence.md](../../rules/validation-evidence.md).
+Triggered by `db:` / `database:`. Produces a **design**: no model, no migration file, no SQL run against any database. Writing the model and migration files for an approved design is `code-generation` (`code: TASK-…`), which loads this skill again for the contract. If the user types `db: TASK-…` and the design file already holds an approved design, load `code-generation` instead of redesigning. Hard limits: [git-workflow.md](../../rules/git-workflow.md); how to report checks: [validation-evidence.md](../../rules/validation-evidence.md).
 
-Where it sits: `task:break` → `plan:` or `db:` → `code:` → `tạo commit` → `tạo pr`. Template for the output: [db-design-template.md](templates/db-design-template.md). Write the content in Vietnamese; keep the template's English headings and status values (`Chưa kiểm chứng`, "Không", `Chưa chạy`) as written.
+Where it sits: `task:break` → `db:` → `code:` → `tạo commit` → `tạo pr`. Template for the output: [db-design-template.md](templates/db-design-template.md). Write the content in Vietnamese; keep the template's English headings and status values (`Chưa kiểm chứng`, "Không", `Chưa chạy`) as written.
 
 ## Gate: stop and ask
 1. **Input.** A `TASK-<code>-<NN>` of layer `DB`, a `scr_<code>_*_raw.md`, or a plain description. A task that is `Blocked (Qn)` is not designed: report the question.
 2. **Engine.** From the prompt, then `docs/outputs/context/tech.md`, `project.yaml`, or the code. Unknown: ask; do not guess. Load the matching engine skill (`postgresql` / `mongodb` / `redis`) and only that one; Redis is for cache and short-lived data, never the source of truth.
-3. **Existing schema.** Read the repo (models, migrations), `docs/plans/`, and other screens' tasks before saying a table exists. A table that exists and must change is a migration: hand that part to `db-migration`; do not alter it in place in the design. Without a repo, mark every "exists" claim `Chưa kiểm chứng`.
+3. **Existing schema.** Read the repo (models, migrations), `docs/outputs/designs/`, and other screens' tasks before saying a table exists. A table that exists and must change is a migration: hand that part to `db-migration`; do not alter it in place in the design. Without a repo, mark every "exists" claim `Chưa kiểm chứng`.
 
 ## Read first, then derive
 The SRS section "Bảng dữ liệu" gives table names and purpose only, and says the names are proposals the developer adjusts. Columns come from elsewhere:
@@ -45,7 +45,7 @@ Every column traces to a `Dòng N` or to a question. A field the UI needs that t
 - List what you rejected and why (an alternative key, embedding vs referencing, a denormalized column), with the trade-off.
 
 ## Output
-Write the design with the template into `docs/plans/plan_<code>_be_db.md`, under `### 3.1 DB` and the DB task's block. If the file exists (`plan:` may have written it), update it in place and keep everything else; if not, create it from the header of [plan-template.md](../plan/templates/plan-template.md) with the other sections marked "Chưa lập: chạy `plan:`". Without a task or a screen, answer in the reply and say that no file was written. The design stays `Draft`.
+Write the design with the template into `docs/outputs/designs/db_<code>.md` (one file per screen; create the folder if missing). If the file exists, update it in place and keep everything else, including what a person wrote. Without a task or a screen, answer in the reply and say that no file was written. The design stays `Draft`.
 
 ## Handover
 Report: the file, tables added or changed, constraints and indexes with the query each serves, existing data affected (and the hand-off to `db-migration`), decisions that need a person (key choice, delete policy, retention, sensitive columns), open questions with `Dòng N`, the checks run or not run, and the next prompt (`code: TASK-<code>-<NN>`). An authorized person (Tech Lead or DBA) approves the design before any schema is created.

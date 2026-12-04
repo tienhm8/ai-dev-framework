@@ -6,48 +6,45 @@
 | Screen type | List / Form / Approval / Detail / Other |
 | Reference prototype | `docs/inputs/<file>.html#<screen code>` or "Không" |
 | Additional reading | Images, ref `DS-xx`, raws of referenced screens, 9.2, context |
-| Sources not read | Name the empty or missing files, or "Không" |
+| Not read | Empty or missing files, broken images, or "Không" |
 
-## 1. Open questions and assumptions
-| # | Source (`file · Dòng N`) | Issue / conflict | Proposal (pending BA confirmation) | Blocked tasks | Answered by |
-|---|---|---|---|---|---|
-| Q1 | | | | | |
-
-Assumptions used (non-blocking):
+Assumptions used (not blocking):
 - 
 
-## 2. Task table
-| ID | Parent | Layer | Title | SRS requirement | Dependency | Estimate | Priority | Status |
-|---|---|---|---|---|---|---|---|---|
-| EPIC-<code> | | | <screen name> | | | | | Proposed |
-| TASK-<code>-01 | EPIC-<code> | DB | | Dòng N | | Not estimated | | Proposed |
+## Tasks
+### TASK-<code>-01
+Task: db: <tables to create or adjust, and whether they already exist>
+Source: `<file> · Dòng N`
+Depends on: Không
+Block: Không
 
-Layer: `DB` / `BE` / `FE` / `Test` / `Khác`. Status: `Proposed` / `Blocked (Qn)` / `Superseded`.
+### TASK-<code>-02
+Task: be: <trigger> => <validation> => <result: record state, toast "<SRS wording>"> => <next screen>. Trường hợp thất bại: <SRS wording>
+Source: `<file> · Dòng N`, `<referenced screen file> · Dòng N`
+Depends on: TASK-<code>-01
+Block: `<file> · Dòng N` và `<other file> · Dòng N`: <what is missing or conflicts>
+Block: `<file> · Dòng N`: <a second gap, if any>
 
-## 3. Other-screen dependencies
-Work that belongs to a navigation target screen: do not issue IDs here.
+## Parallel
+Computed from `Depends on` only: the repo is not read at this stage, so tasks that change the same file are not detected. A task with a `Block`, or that depends on one, is not in a wave.
 
-| Screen | What this screen needs | Break prompt |
+| Wave | Tasks (can start together) | Starts after |
 |---|---|---|
-| | | `task:break:<target screen file>` |
+| 1 | TASK-<code>-NN, TASK-<code>-NN | Không |
+| 2 | TASK-<code>-NN | TASK-<code>-NN |
 
-## 4. Task details
-### TASK-<code>-01: <title>
-- Layer / parent function:
-- SRS requirement (`Dòng N`, plus the referenced screen if any):
-- Purpose, in scope, out of scope:
-- Deliverable:
-- Acceptance criteria:
-  - [ ]
-- How to verify (command/scenario, including failure cases):
-- Dependency / blocker (Qn):
-- Estimate (unit, basis, confidence) or `Not estimated` + reason:
-- Execution prompt: `db:` / `be:` / `fe:` `TASK-<code>-01 ...`
-- Risk, assumptions, rollback (if data changes):
+Not runnable yet: TASK-<code>-NN (`<file> · Dòng N`), or "Không".
+Longest chain: TASK-<code>-NN → TASK-<code>-NN → TASK-<code>-NN
 
-## 5. Requirement coverage
-| Requirement (`Dòng N`) | Summary | Task | Level | Gap |
-|---|---|---|---|---|
-| | | | `Complete` / `Partial` / `Not planned` / `Cần làm rõ` | |
+## Screens to break separately
+Targets of plain navigation that have their own raw. Write "Không" if there are none.
+- `task:break:<target screen file>`
 
-Self-check before handover: every task traces to the SRS; every requirement has a task or a reason; every `Blocked` task has a question with its source; test and authorization tasks exist where the SRS requires them; work for other screens is in section 3, with no duplicate IDs.
+## Not planned
+Requirements with no task. Write "Không" if there are none.
+
+| Requirement (`<file> · Dòng N`) | Reason |
+|---|---|
+| | |
+
+Self-check before handover: every task is in one wave or under "Not runnable yet"; every task has a `Source`; every requirement has a task or a row above; every Block cites a file and Dòng; a task taken from another screen's raw cites that raw; no secrets or real data.

@@ -7,7 +7,7 @@ description: "Fill or refresh a project's docs/outputs/context files (tech.md, m
 
 Triggered by `context:` or a request to fill or update `tech.md`, `modules.md`, `integrations.md`. Hard limits: [git-workflow.md](../../rules/git-workflow.md); how to report checks: [validation-evidence.md](../../rules/validation-evidence.md).
 
-**Why these files matter.** The `db:` / `migration:` hook picks the database engine from `tech.md`; `task-break` and `plan` read all three to decide "already exists" versus "new". Empty files make every task assume nothing exists, and `db:` asks every time. A wrong line is worse than an empty one: it becomes a false "already exists".
+**Why these files matter.** The `db:` / `migration:` hook picks the database engine from `tech.md`; `task-break` reads all three to decide "already exists" versus "new". Empty files make every task assume nothing exists, and `db:` asks every time. A wrong line is worse than an empty one: it becomes a false "already exists".
 
 ## Rules
 - Run inside the project folder (`projects/<slug>`). From the framework root, ask which project.

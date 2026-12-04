@@ -1,12 +1,12 @@
 # Database design: <screen code> <screen name>
 
-Place this under `### 3.1 DB` of `docs/plans/plan_<code>_be_db.md` (see skill `plan`).
+Write this to `docs/outputs/designs/db_<code>.md`.
 
 | Field | Value |
 |---|---|
 | Source | `scr_<code>_*_raw.md` (`Dòng N`), `TASK-<code>-NN`, ref `DS-xx` |
 | Database / version | PostgreSQL / MongoDB / Redis, from `tech.md` or the user |
-| Read | Models, migrations, other screens' plans and tasks, context |
+| Read | Models, migrations, other designs and tasks, context |
 | Not read | Repo not declared, `tech.md` empty, broken image, or "Không" |
 | Status | Draft |
 

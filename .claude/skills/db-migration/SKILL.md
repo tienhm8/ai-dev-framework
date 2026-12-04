@@ -10,7 +10,7 @@ Triggered by `migration:` / `migrate:`, or by any change to a table, column, con
 **What AI does and does not do.** It plans the migration, writes the migration files, and tests them on a disposable local database. It never runs a migration, backfill, import, or deploy against a shared, staging, or production database, and never confirms a backup it cannot see. A person runs those steps from the runbook this skill produces.
 
 ## Gate: stop and ask
-1. **What changes.** Table, columns, and the target shape, from the approved task or design (`db-design`; plan `docs/plans/plan_<code>_be_db.md`). No task or design for a structural change: ask.
+1. **What changes.** Table, columns, and the target shape, from the approved task or design (`db-design`; design `docs/outputs/designs/db_<code>.md`). No task or design for a structural change: ask.
 2. **Engine and version.** From `tech.md`, `project.yaml`, or the code (ask if unknown). Load the engine skill. Lock behavior depends on the version, so name it.
 3. **The data.** Rows in each affected table, the largest, and how fast it grows. Unknown: ask the owner or write `Not estimated`; "unknown size" is a risk to record, never a reason to assume it is small.
 4. **Deploy model.** Can the previous and the new application version run against the same schema at once (rolling deploy, several instances)? Who runs the migration and in which window? A downtime window is a decision for a person.
@@ -68,6 +68,6 @@ Run each and record the command, result, and environment (a dedicated local data
 A test that was not run is reported as not run. Never run against a shared or real database to verify.
 
 ## Output and handover
-Write the plan from the template under `### 3.1 DB` of `docs/plans/plan_<code>_be_db.md` (as "Migration") and copy the deploy order and rollback to its section 7; without a task, answer in the reply and say no file was written. The PR data (`Data / schema / migration`, order, rollback) comes from this plan.
+Write the plan from the template into `docs/outputs/designs/db_<code>.md`, under a "Migration" heading after the design (create the file if missing); without a task, answer in the reply and say no file was written. The PR data (`Data / schema / migration`, order, rollback) comes from this plan.
 
 Report: the change class, the phases and steps with locks, stop conditions, and rollback; the data volume and what is unknown; files written; checks run and not run with their environment; decisions for a person (downtime or lock window, backup confirmation, who runs it and when, the contract date, an irreversible step); and the runbook for whoever runs it outside local. A Tech Lead or DBA approves the plan, and a person runs it outside local.
