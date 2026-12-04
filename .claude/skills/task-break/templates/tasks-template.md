@@ -20,14 +20,14 @@ One row per work item found by rules 1–5 of the skill. Every task below belong
 | 2 | Bảng dữ liệu | <tables> | 24–28 | TASK-<code>-NN |
 | 3 | Nguồn dữ liệu | <DS-xx> | 31 | TASK-<code>-NN |
 | 4 | Giao diện | Dựng màn theo prototype | 35, 79–… | TASK-<code>-NN |
-| 5 | Hành động = <X> | <N / R / W> → <target screen> | 95, 106 | TASK-<code>-NN or "Link trong TASK-<code>-NN" |
+| 5 | Hành động = <X> | <N / L / G / X / K> → <target screen or "tại màn"> | 95, 106 | TASK-<code>-NN or "Link trong TASK-<code>-NN" |
 
 ## Actions
 Rule 5: each value of the "Hành động" item, linked by name across sections 4, 5, 6 and classified with the prototype.
 
 | Action | Shown when (status · role) | Section 5 / 6 `Dòng` | Prototype (`data-go` / `data-toast`) | Target shows row data? | Type | Target check (entry condition, role) |
 |---|---|---|---|---|---|---|
-| <X> | <status · role> | <Dòng> | `data-go="<target>"` | Có / Không: <what> | N / R / W | OK, or Block: <file · Dòng> |
+| <X> | <status · role> | <Dòng> | `data-go="<target>"` | Có / Không: <what> | N / L / G / X / K | OK, or Block: <file · Dòng> |
 
 ## Tasks
 ### <#>. <work item>
@@ -56,7 +56,7 @@ Not runnable yet: TASK-<code>-NN (`<file> · Dòng N`), or "Không".
 Longest chain: TASK-<code>-NN → TASK-<code>-NN → TASK-<code>-NN
 
 ## Screens to break separately
-Targets of type N actions and plain navigation that have their own raw, and targets of type R whose UI is not built here. Write "Không" if there are none.
+Targets of type N actions and plain navigation that have their own raw, and targets of type L whose UI is not built here. Write "Không" if there are none.
 - `task:break:<target screen file>`
 
 ## Not planned
