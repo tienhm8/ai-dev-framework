@@ -126,7 +126,18 @@
     }
   ],
   "inference": {
-    "_doc": "Chỉ chạy khi KHÔNG trigger prefix nào khớp. Prompt không prefix vẫn làm việc bình thường; hook chỉ gợi ý (có điều kiện) nạp skill theo tầng mà nội dung prompt nhắc tới. Token ngắn FE/BE: viết hoa thì khớp ở đâu cũng được; viết thường chỉ khớp khi đứng cạnh 'và'/'cả' hoặc / + & (tránh khớp 'to be'). 'addons' gợi ý thêm testing/security theo từ khóa (không thay điều kiện trong rules/skill-routing.md). 'fallbacks' chỉ chạy khi không tầng nào khớp: từ khóa rõ nghĩa nhưng chưa rõ tầng, gợi ý các skill ứng viên để Claude tự xác định tầng bị đổi.",
+    "_doc": "Chỉ chạy khi KHÔNG trigger prefix nào khớp. Prompt không prefix vẫn làm việc bình thường; hook chỉ gợi ý (có điều kiện) nạp skill theo tầng mà nội dung prompt nhắc tới. Token ngắn FE/BE: viết hoa thì khớp ở đâu cũng được; viết thường chỉ khớp khi đứng cạnh 'và'/'cả' hoặc / + & (tránh khớp 'to be'). 'selected' là kết quả phân tích CHẮC CHẮN (không phải prefix, không dùng 'MUST'): prompt tự nêu rõ cả hai tầng kèm từ khóa validate (vd. 'validate cả FE và BE') thì hook nêu rõ 'skills' đã chọn và các file 'open' (đường dẫn tính từ thư mục skills); Claude vẫn được nạp thêm skill/reference khác nếu việc cần, và câu hỏi thuần không cần nạp. 'addons' gợi ý thêm testing/security theo từ khóa (không thay điều kiện trong rules/skill-routing.md). 'fallbacks' chỉ chạy khi không tầng nào khớp: từ khóa rõ nghĩa nhưng chưa rõ tầng, gợi ý các skill ứng viên để Claude tự xác định tầng bị đổi.",
+    "selected": [
+      {
+        "id": "validate-both-layers",
+        "pattern": "(?<![\\w-])(?:{validation})(?![\\w-])[ \\t]+(?:(?:ở|tại|trên)[ \\t]+)?(?:cả[ \\t]+)?(?-i:FE[ \\t]*(?:và|and|[/+&])[ \\t]*BE|BE[ \\t]*(?:và|and|[/+&])[ \\t]*FE)(?![\\w-])|(?-i:\\b(?:FE[ \\t]*(?:và|and|[/+&])[ \\t]*BE|BE[ \\t]*(?:và|and|[/+&])[ \\t]*FE))[ \\t]+(?:đều[ \\t]+)?(?:{validation})(?![\\w-])",
+        "skills": ["be", "fe"],
+        "open": ["be/references/dto-validation.md", "fe/references/ui-utilities.md"],
+        "notes": [
+          "Validate on both layers: the BE DTO is the source of truth; the FE form rule must match it (type, required, length, format) and show the BE error message when the server rejects the data."
+        ]
+      }
+    ],
     "layers": [
       {
         "id": "backend",
@@ -136,7 +147,7 @@
       {
         "id": "frontend",
         "skills": ["fe"],
-        "pattern": "(?-i:\\bFE\\b)|(?:\\bcả|\\bvà|[/+&])\\s*fe\\b|\\bfe\\s*[/+&]|(?<![\\w-])(?:frontend|front-end|front\\s+end|react|antd|ant\\s*design|umi(?:\\s*max)?|component|tsx|giao\\s+di[eệ]n|m[àa]n\\s+h[ìi]nh|form|modal|drawer|tablebase|usemodel|biểu\\s+mẫu|ô\\s+nhập|hộp\\s+thoại|phía\\s+(?:client|giao\\s+diện|frontend)|client[\\s-]?side)(?![\\w-])|(?<![\\w-])(?:nút|bấm|click|console|gọi\\s+api|src/pages|src/models)(?![\\w-])|\\.(?:tsx|less)\\b"
+        "pattern": "(?-i:\\bFE\\b)|(?:\\bcả|\\bvà|[/+&])\\s*fe\\b|\\bfe\\s*[/+&]|(?<![\\w-])(?:fe|prototype|ui-base|frontend|front-end|front\\s+end|react|antd|ant\\s*design|umi(?:\\s*max)?|component|tsx|giao\\s+di[eệ]n|m[àa]n\\s+h[ìi]nh|form|modal|drawer|tablebase|usemodel|biểu\\s+mẫu|ô\\s+nhập|hộp\\s+thoại|phía\\s+(?:client|giao\\s+diện|frontend)|client[\\s-]?side)(?![\\w-])|(?<![\\w-])(?:nút|bấm|click|console|gọi\\s+api|src/pages|src/models)(?![\\w-])|\\.(?:tsx|less)\\b"
       },
       {
         "id": "database",

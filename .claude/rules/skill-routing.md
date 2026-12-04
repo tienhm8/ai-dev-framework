@@ -4,8 +4,9 @@ Load exactly the skills a task needs, and no others. Open only the `references/`
 
 ## Hook instructions
 The `UserPromptSubmit` hook ([skill-router.py](../hooks/skill-router.py)) maps prompt prefixes to skills from [skill-routing.json](../hooks/skill-routing.json), the single source for that table. To change a prefix or its skills, edit the JSON, not this file.
-- "MUST load" (a prefix matched): load those skills with the Skill tool before reading code or answering.
-- Suggestions (no prefix: layer, keyword, add-on, or reference hints): load a suggested skill only if the work edits or reviews code in that layer, or meets the matching condition below; skip it for questions and explanations. Decide which layer actually changes and do not load skills for layers you do not touch. Reference hints never override the "Load more" table.
+- "MUST load" (a prefix matched): the user designated these skills; load them with the Skill tool before reading code or answering. While working you may still load other skills or references if the task needs them.
+- No prefix: the hook analyzes the prompt and suggests skills (layer, keyword, add-on, or reference hints). Load a suggested skill only if the work edits or reviews code in that layer, or meets the matching condition below; skip it for questions and explanations. Decide which layer actually changes and do not load skills for layers you do not touch. Reference hints never override the "Load more" table.
+- When the prompt itself names both layers next to a validation keyword (e.g. "validate cả FE và BE"), the analysis is unambiguous: the hook lists `be` + `fe` and both validation references as selected. This is still not a prefix; it applies to code work, not to questions.
 - A prompt without a prefix is handled normally: a prefix guarantees loading, it is not a precondition for the work. If the hook prints nothing, pick skills from the conditions below, or work without a skill.
 
 The conditions below add skills that a prefix does not decide.
