@@ -14,6 +14,8 @@ Hook không gọi được skill thay Claude; nó chỉ đưa chỉ dẫn vào �
 3. Không prefix: prompt vẫn chạy bình thường. Nếu nội dung nhắc tới tầng backend/frontend, hook chỉ
    thêm gợi ý có điều kiện (mục "inference"); nếu chỉ có từ khóa rõ nghĩa mà chưa rõ tầng (vd.
    "validate"), hook gợi ý các skill ứng viên ("fallbacks"). Mục "addons" gợi ý thêm testing/security theo từ khóa.
+   Khi prompt đủ rõ (mục "selected", vd. "validate cả FE và BE") hook nêu rõ be + fe và reference validation
+   đã chọn; đây là kết quả phân tích, không phải prefix. Không khớp gì thì không nạp skill, prompt chạy bình thường.
 
 Với `db:` hook chọn skill engine từ prompt, hoặc từ docs/outputs/context/tech.md.
 Hook không bao giờ chặn prompt: mọi lỗi đều thoát 0 và bỏ qua.
@@ -195,15 +197,49 @@ def addon_hints(config: dict, rx: Rx, prompt: str) -> list:
                 lines.append(f"- May also need {', '.join(names)}: {addon.get('note', '')}")
     return lines
 
+def selected_hints(config: dict, rx: Rx, prompt: str) -> tuple:
+    """Kết quả phân tích prompt không prefix (inference.selected): prompt nêu rõ cả hai tầng kèm từ khóa validate.
+
+    Trả về (skills, lines). Cả hai rỗng khi không khớp. Đây KHÔNG phải prefix: không dùng "MUST", chỉ nêu rõ
+    skill/reference đã chọn; Claude vẫn được nạp thêm skill/reference khác nếu việc cần.
+    """
+    skills, lines = [], []
+    for item in config.get("inference", {}).get("selected", []):
+        found = rx(item["pattern"]).search(prompt)
+        if not found:
+            continue
+        names = [s for s in item.get("skills", []) if skill_exists(s)]
+        missing = [s for s in item.get("skills", []) if s not in names]
+        skills += [s for s in names if s not in skills]
+        matched = " ".join(found.group(0).split())
+        lines.append(f'[skill-router] No prefix; analysis of the prompt selected both layers ("{matched}"). '
+                     f'If this work edits or reviews code, load with the Skill tool: {", ".join(names) or "(none)"} '
+                     "before reading or editing code. Not needed for questions or explanations.")
+        opened = [f".claude/skills/{rel}" for rel in item.get("open", []) if (SKILLS_DIR / rel).is_file()]
+        if opened:
+            lines.append(f"- Open after loading the skills: {', '.join(opened)}.")
+        lines.extend(f"- {note}" for note in item.get("notes", []))
+        if missing:
+            lines.append(f"- Skills missing from .claude/skills: {', '.join(missing)} (skip them, tell the user).")
+    return skills, lines
+
+
 def build_inference_message(config: dict, rx: Rx, prompt: str) -> list:
-    """Prompt không prefix: gợi ý (không ép) nạp skill theo tầng, hoặc theo từ khóa rõ nghĩa."""
+    """Prompt không prefix: gợi ý (không ép) nạp skill theo tầng, hoặc theo từ khóa rõ nghĩa.
+
+    Mục "selected" nêu rõ skill/reference đã chọn khi prompt đủ rõ (xem selected_hints). Không khớp gì thì
+    trả về rỗng: không nạp skill, prompt chạy bình thường.
+    """
     inference = config.get("inference", {})
     layers = [layer for layer in inference.get("layers", []) if rx(layer["pattern"]).search(prompt)]
-    skills = []
+    selected_skills, selected_lines = selected_hints(config, rx, prompt)
+    skills = list(selected_skills)
     for layer in layers:
         skills += [s for s in layer["skills"] if s not in skills and skill_exists(s)]
 
-    if skills:
+    if selected_lines:
+        lines = selected_lines
+    elif skills:
         lines = [
             f'[skill-router] No prefix; the prompt suggests layer: {", ".join(l["id"] for l in layers)}.',
             f'- If this work edits or reviews code in that layer, load with the Skill tool: {", ".join(skills)} '
