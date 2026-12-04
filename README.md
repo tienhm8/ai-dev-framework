@@ -28,7 +28,7 @@ ai-dev-framework/                       ◄ Framework root repo (shared company-
 │       ├── plan/                       ◄ Write an implementation plan from tasks ➜ docs/plans (with template)
 │       ├── project-context/            ◄ Fill tech/modules/integrations from the repos and SRS (with a parsing script)
 │       ├── pr-update/                  ◄ Update your own PR description and handle review comments (with template)
-│       └── commit/                     ◄ Commit by Angular + Gitflow
+│       └── commit/                     ◄ Commit by Angular + Gitflow, message in Vietnamese
 ├── templates/                          ◄ Template files the init/sync scripts copy into a project
 │   ├── CLAUDE.md.tpl                   ◄ Project-level AI instructions
 │   ├── project.yaml.tpl                ◄ Project identity and the FE/BE repos it takes part in

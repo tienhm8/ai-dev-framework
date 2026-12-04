@@ -19,14 +19,14 @@ Triggered by a prompt `commit`, `tạo commit`, `tạo branch` / `tạo nhánh` 
 3. Find the `TASK-ID` (from the branch name or `docs/outputs/tasks/`; ask the user if missing).
 4. Stage only files in the Task's scope (`git add <file>`, not `git add -A`). Refuse `.env*`, secrets, production data, and out-of-scope files. Changes to rules/skills/workflow/CI are a separate Task and PR.
 5. Run the project's checks (lint/test/build) in read-only form; record the command and the result. No `--no-verify`.
-6. Write the message:
+6. Write the message in **Vietnamese** (the subject and the body; the `type`, `scope`, and `TASK-ID` stay as written):
    ```
-   type(scope?): subject
+   type(scope?): tiêu đề
 
    TASK-ID: PRJ-12
-   <body: why / what changed, briefly>
+   <nội dung: vì sao và đã thay đổi gì, ngắn gọn>
    ```
-   `type` ∈ build, ci, chore, docs, feat, fix, perf, refactor, revert, style, test. Subject in the imperative mood, ≤72 characters, no trailing period.
+   `type` ∈ build, ci, chore, docs, feat, fix, perf, refactor, revert, style, test. Tiêu đề viết ở thể mệnh lệnh, ≤72 ký tự, không có dấu chấm cuối. Không dịch `type`, tên file, lệnh, hoặc định danh kỹ thuật.
 7. Commit. No `Co-Authored-By` or AI attribution line. No force-push, no amending or rewriting shared history, no merge, no tag.
 
 ## Report after committing (required)

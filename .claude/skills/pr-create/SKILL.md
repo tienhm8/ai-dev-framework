@@ -7,7 +7,7 @@ description: Create a pull request / merge request from the framework template (
 
 Triggered by "tạo pull request" / "tạo pr" / "tạo mr" / "tạo merge request" (or create/open). Only **create** your own PR/MR; reviewing someone else's is the `pr-review` skill. Hard limits: [git-workflow.md](../../rules/git-workflow.md). How to report test evidence: [validation-evidence.md](../../rules/validation-evidence.md).
 
-Template: [pull-request-template.md](templates/pull-request-template.md). If a required section (*) is missing, the reviewer returns the PR without reviewing the code, so fill every one before creating it. Write the description content in Vietnamese; keep the template's English headings, section numbers, and the heading of section 9 ("Ghi nhận việc AI hỗ trợ", named in git-workflow.md) as written.
+Template: [pull-request-template.md](templates/pull-request-template.md). If a required section (*) is missing, the reviewer returns the PR without reviewing the code, so fill every one before creating it. The template is in Vietnamese. Write the whole PR description in Vietnamese: the title summary and every section's content. Keep the template's headings and section numbers exactly as written, including the heading of section 9 ("Ghi nhận việc AI hỗ trợ", named in git-workflow.md). Do not translate or rename a heading, and write no English prose in the body; code, commands, file paths, and identifiers stay as they are.
 
 ## Procedure
 1. Platform: `git remote get-url origin` (github → `gh`, gitlab → `glab`); ask if unclear. Check that the CLI is installed and logged in (`gh auth status` / `glab auth status`); if not, stop and report; do not install it or log in yourself.
