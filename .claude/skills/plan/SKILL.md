@@ -21,7 +21,6 @@ Template: [plan-template.md](templates/plan-template.md). Write the plan content
 - Plan only a layer whose repo is declared in `project.yaml` and exists on disk. Otherwise stop for that layer and say what is missing; do not plan from guesses.
 
 ## Gate before planning
-- `task-break` hands tasks over as `Proposed`, and a person confirms priority, estimate, and dependency before a plan or code. If "Confirmed by" in the tasks file (`Người xác nhận` in files made with the older template) is empty, ask whether that confirmation happened. Record the answer in the plan header as "theo người dùng"; do not write it as approved. If not confirmed, stop.
 - A task that is `Blocked (Qn)`, or depends on one, is not planned: list it with the question and the answer it needs. Plan the rest.
 - An AC that cannot be verified, or that contradicts the raw md, becomes a question, not an assumption.
 
@@ -58,7 +57,6 @@ For each planned task:
 ## Limits
 - No code beyond contract shapes (field lists, signatures). No edits in the repos, no migrations, no calls to shared services. Repo reads are read-only.
 - Do not invent requirements. A step that does not trace to a task or AC is removed or becomes a question. Scope creep goes to a question or a new task via `task:break`.
-- The plan stays `Draft`. AI does not set `Approved`.
 
 ## Procedure
 1. Resolve the input, the scope, and the target file; check the repo.
@@ -69,4 +67,4 @@ For each planned task:
 6. Self-check before handover: every in-scope task has a section or a reason; every AC maps to a check; every cited path was read or is marked new; every contract field traces to an SRS line or a question; no secrets or real data.
 
 ## Handover
-Report: the file path; tasks planned and not planned (with `Qn`); decisions awaiting a person; assumptions; what was not read (empty context, repo not declared, unreadable image); the checks the plan lists, none of which were run; and for each planned task the prompt to run next (`db:` / `be:` / `fe:` `TASK-<code>-<NN>`, citing the plan section). The plan stays `Draft`: the Tech Lead approves it before implementation starts.
+Report: the file path; tasks planned and not planned (with `Qn`); decisions awaiting a person; assumptions; what was not read (empty context, repo not declared, unreadable image); the checks the plan lists, none of which were run; and for each planned task the prompt to run next (`db:` / `be:` / `fe:` `TASK-<code>-<NN>`, citing the plan section).

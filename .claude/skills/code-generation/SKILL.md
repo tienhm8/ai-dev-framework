@@ -12,7 +12,7 @@ Where it sits: `task:break` → [`plan:`](../plan/SKILL.md) → **`code:`** → 
 ## Gate: stop and ask if any check fails
 1. **Task.** The argument is `TASK-<code>-<NN>` (or a tasks file plus an ID). Open its block in `docs/outputs/tasks/scr_<code>_tasks.md`: AC, scope, dependencies. Missing ID, not found, or several matches: ask; do not guess. One run covers one task.
 2. **Status.** `Blocked (Qn)`, `Superseded`, or a dependency on an unanswered question: do not implement; report the question. AI does not change a task status.
-3. **Plan.** The task must have a section in `docs/plans/plan_<code>_be_db.md` or `plan_<code>_fe.md`. No plan: stop and suggest `plan: <tasks file>`. If the plan is `Draft` with no approver, ask whether the Tech Lead approved it, and record the answer as "theo người dùng"; do not write it as approved. A plan item marked `Chờ quyết định` is not implemented.
+3. **Plan.** The task must have a section in `docs/plans/plan_<code>_be_db.md` or `plan_<code>_fe.md`. No plan: stop and suggest `plan: <tasks file>`. A plan item marked `Chờ quyết định` is not implemented.
 4. **Dependencies.** Each task or contract this one needs (a table, an API, a mock) must exist in the repo or be a done task. Check the repo, not the task table. If the code is missing, stop and name it.
 5. **Branch and tree.** `git branch --show-current` must be `<type>/<TASK-ID>-<description>`. On `master`, `develop`, or `release/*`, stop and tell the user to run `tạo branch` (skill `commit`); do not edit files there. Run `git status`; unrelated uncommitted changes are reported, not mixed in.
 6. **Repo.** The layer's repo must be declared in `project.yaml` and exist on disk. Otherwise stop for that layer.

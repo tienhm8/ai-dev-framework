@@ -9,10 +9,6 @@
 | Repo and commit read | `<repo name>` @ `<short hash>` |
 | Read | Context, raw (`Dòng N`), other screens' plans/tasks, main paths in the repo |
 | Not read | Empty context file, repo not declared/not cloned, broken image, or "Không" |
-| Task confirmation (theo người dùng) | <role, date> or "Chưa" |
-| Created | |
-| Plan approver | |
-| Status | Draft |
 
 ## 1. Decisions and open questions
 | # | Issue | Options / proposal (pending confirmation) | Blocked step | Decided by |
