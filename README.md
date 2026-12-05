@@ -1,92 +1,100 @@
 # AI Dev Framework
 
-**Spec-Driven Development Framework**: build software from a specification; the AI breaks the specification into tasks before any code is written.
+**Spec-Driven Development Framework**: xây dựng phần mềm từ đặc tả; AI chia đặc tả thành các task trước khi viết bất kỳ dòng code nào.
 
-A framework shared across the company's projects: skills, commands, templates, and scripts to bootstrap and sync a project with AI.
+Framework dùng chung cho các dự án của công ty: skill, command, template và script để khởi tạo và đồng bộ một dự án làm việc với AI.
 
-## Architecture
+## Kiến trúc
 
 ```
-ai-dev-framework/                       ◄ Framework root repo (shared company-wide)
-├── .claude/                            ◄ Company-wide Skills, Rules & Hooks
-│   ├── settings.json                   ◄ Registers the UserPromptSubmit hook
+ai-dev-framework/                       ◄ Repo gốc của framework (dùng chung toàn công ty)
+├── .claude/                            ◄ Skill, Rule & Hook dùng chung toàn công ty
+│   ├── settings.json                   ◄ Đăng ký hook UserPromptSubmit
 │   ├── hooks/
-│   │   ├── skill-routing.json          ◄ Prompt prefix ➜ skill table (single source)
-│   │   └── skill-router.py             ◄ Hook that forces skill loading by prefix
+│   │   ├── skill-routing.json          ◄ Bảng prefix prompt ➜ skill (nguồn duy nhất)
+│   │   └── skill-router.py             ◄ Hook bắt buộc load skill theo prefix
 │   ├── rules/
-│   │   ├── skill-routing.md            ◄ Conditions for loading extra skills (database, security)
-│   │   ├── git-workflow.md             ◄ Hard limits for git/PR
-│   │   └── validation-evidence.md      ◄ How to record and report check results
-│   └── skills/                         ◄ Knowledge base standardized from the Base repos
-│       ├── be/  fe/                    ◄ Base BE (NestJS) / FE (Umi Max), with references/
-│       ├── db-design/ db-migration/    ◄ Database design & migration
-│       ├── postgresql/ mongodb/ redis/ ◄ Skills per the project's database engine
-│       ├── authentication/ authorization/ owasp/   ◄ Security, loaded only when needed
-│       ├── code-review/ pr-review/     ◄ Review a diff / review a PR (with templates)
+│   │   ├── skill-routing.md            ◄ Điều kiện load thêm skill (database, bảo mật)
+│   │   ├── git-workflow.md             ◄ Giới hạn cứng cho git/PR
+│   │   └── validation-evidence.md      ◄ Cách ghi nhận và báo cáo kết quả kiểm tra
+│   └── skills/                         ◄ Kho kiến thức chuẩn hóa từ các repo Base
+│       ├── be/  fe/                    ◄ Base BE (NestJS) / FE (Umi Max), kèm references/
+│       ├── db-design/ db-migration/    ◄ Thiết kế & migration database
+│       ├── postgresql/ mongodb/ redis/ ◄ Skill theo database engine của dự án
+│       ├── authentication/ authorization/ owasp/   ◄ Bảo mật, chỉ load khi cần
+│       ├── code-review/ pr-review/     ◄ Review diff / review PR (kèm template)
 │       ├── testing/ code-generation/
-│       ├── task-break/                 ◄ Break raw SRS ➜ Backend/Frontend/Fullstack tasks in 4 steps: extract SRS by headings, match the prototype (actions N/L/G/X/K), tasks with acceptance criteria, traceability (with template)
-│       ├── project-context/            ◄ Fill tech/modules/integrations from the repos and SRS (with a parsing script)
-│       ├── pr-update/                  ◄ Update your own PR description and handle review comments (with template)
-│       └── commit/                     ◄ Commit by Angular + Gitflow, message in Vietnamese
-├── templates/                          ◄ Template files the init/sync scripts copy into a project
-│   ├── CLAUDE.md.tpl                   ◄ Project-level AI instructions
-│   ├── project.yaml.tpl                ◄ Project identity and the FE/BE repos it takes part in
-│   └── context/                        ◄ Empty template files with the table/section structure
+│       ├── task-break/                 ◄ Chia SRS raw ➜ task Backend/Frontend/Fullstack theo 4 bước: trích SRS theo heading, đối chiếu prototype (hành động N/L/G/X/K), task kèm tiêu chí nghiệm thu, truy vết (kèm template)
+│       ├── project-context/            ◄ Điền tech/modules/integrations từ repo và SRS (kèm script phân tích)
+│       ├── pr-update/                  ◄ Cập nhật mô tả PR của mình và xử lý comment review (kèm template)
+│       └── commit/                     ◄ Commit theo Angular + Gitflow, message bằng tiếng Việt
+├── templates/                          ◄ File mẫu được script init/sync copy vào dự án
+│   ├── CLAUDE.md.tpl                   ◄ Hướng dẫn AI cấp dự án
+│   ├── project.yaml.tpl                ◄ Định danh dự án và các repo FE/BE mà dự án tham gia
+│   └── context/                        ◄ File mẫu rỗng có sẵn cấu trúc bảng/mục
 │       ├── tech.md
 │       ├── modules.md
 │       └── integrations.md
-├── scripts/                            ◄ Automation tools
-│   ├── init-project.py                 ◄ Bootstrap a new project structure (does not clone code repos)
-│   ├── sync-srs.py                     ◄ Parse .xlsx ➜ .md + extract images to raws/assets/
-│   └── sync-framework.py               ◄ Push new skills & templates from the framework to projects
-└── projects/                           ◄ Holds all real projects (gitignored from the framework)
-    └── fin-acc/                        ◄ Example: Finance - Accounting project (open this folder in VSCode)
-        ├── CLAUDE.md                   ◄ Generated from the template, holds the project's own rules
-        ├── project.yaml                ◄ Declares the cloned repos: be_repo / fe_repo (filled in after cloning)
-        ├── .claude/                    ◄ Synced automatically from the framework (no symlinks)
-        ├── <repo-be>/                  ◄ Backend source code, cloned by hand, keeps the real repo name (only if the project takes part in BE)
-        ├── <repo-fe>/                  ◄ Frontend source code, cloned by hand, keeps the real repo name (only if the project takes part in FE)
-        └── docs/                       ◄ All project documents
-            ├── inputs/                 ◄ Source documents from the BA/customer
+├── scripts/                            ◄ Công cụ tự động hóa
+│   ├── init-project.py                 ◄ Khởi tạo cấu trúc dự án mới (không clone repo code)
+│   ├── sync-srs.py                     ◄ Phân tích .xlsx ➜ .md + trích ảnh vào raws/assets/
+│   └── sync-framework.py               ◄ Đẩy skill & template mới từ framework xuống các dự án
+└── projects/                           ◄ Chứa toàn bộ dự án thật (framework gitignore thư mục này)
+    └── fin-acc/                        ◄ Ví dụ: dự án Tài chính - Kế toán (mở thư mục này trong VSCode)
+        ├── CLAUDE.md                   ◄ Sinh từ template, chứa rule riêng của dự án
+        ├── project.yaml                ◄ Khai báo các repo đã clone: be_repo / fe_repo (điền sau khi clone)
+        ├── .claude/                    ◄ Tự động đồng bộ từ framework (không dùng symlink)
+        ├── <repo-be>/                  ◄ Source code Backend, clone thủ công, giữ nguyên tên repo thật (chỉ khi dự án tham gia BE)
+        ├── <repo-fe>/                  ◄ Source code Frontend, clone thủ công, giữ nguyên tên repo thật (chỉ khi dự án tham gia FE)
+        └── docs/                       ◄ Toàn bộ tài liệu dự án
+            ├── inputs/                 ◄ Tài liệu gốc từ BA/khách hàng
             │   ├── SRS_FinAcc_v1.xlsx
             │   └── prototype.html
-            ├── outputs/                ◄ Documents processed by scripts & AI
-            │   ├── raws/               ◄ Output of the sync-srs.py script
-            │   │   ├── assets/         ◄ Images extracted from the Excel sheets
+            ├── outputs/                ◄ Tài liệu đã được script & AI xử lý
+            │   ├── raws/               ◄ Output của script sync-srs.py
+            │   │   ├── assets/         ◄ Ảnh trích từ các sheet Excel
             │   │   └── scr_3.6_hoc_phi_nien_che_raw.md
-            │   ├── tasks/              ◄ Output of the "task:break" command
+            │   ├── tasks/              ◄ Output của lệnh "task:break"
             │   │   └── scr_3.6_tasks.md
-            │   └── context/            ◄ Core technical documents (replaces the qa folder)
+            │   └── context/            ◄ Tài liệu kỹ thuật cốt lõi (thay cho thư mục qa)
             │       ├── tech.md
             │       ├── modules.md
             │       └── integrations.md
-            └── designs/                ◄ Database designs written by the "db:" command
+            └── designs/                ◄ Thiết kế database do lệnh "db:" viết ra
                 └── db_3.6.md
 ```
 
-### Loading skills by prompt
+### Load skill theo prompt
 
-The `UserPromptSubmit` hook reads `.claude/hooks/skill-routing.json` (the single source of this table) and forces Claude to load a skill when the prompt matches a pattern below. The hook scans **every** prefix in the prompt, so one prompt can load several skills (for example `fe: ...` and `be: ...` together). The prefixes `be:`, `fe:`, `review`, `db:`, `task:break`, `context:`, `test:`, `migration:`, `security:`, `code: TASK-...`, and `commit` are valid at the start of the prompt, at the start of a line (including a bullet `-`, `*` or a number `1.`), after `,` `;` `|`, or after `task`, `và`, `rồi`, `thì`, `xong`, `and`, `then`; in the middle of ordinary text (for example `to be: ...`, `src/fe: ...`) they do not count. The phrases `tạo commit/branch/nhánh` and `tạo pr/mr/pull request/merge request` (also accepting `create`, `open`, `mở`) match anywhere in the prompt.
+Hook `UserPromptSubmit` đọc `.claude/hooks/skill-routing.json` (nguồn duy nhất của bảng này) và bắt buộc Claude load skill khi prompt khớp một mẫu bên dưới. Hook quét **mọi** prefix trong prompt, nên một prompt có thể load nhiều skill (ví dụ `fe: ...` và `be: ...` cùng lúc). Các prefix `be:`, `fe:`, `review`, `db:`, `task:break`, `context:`, `test:`, `migration:`, `security:`, `code: TASK-...` và `commit` hợp lệ khi đứng đầu prompt, đầu dòng (kể cả sau bullet `-`, `*` hoặc số `1.`), sau `,` `;` `|`, hoặc sau `task`, `và`, `rồi`, `thì`, `xong`, `and`, `then`; nằm giữa văn bản thường (ví dụ `to be: ...`, `src/fe: ...`) thì không tính. Các cụm `tạo commit/branch/nhánh` và `tạo pr/mr/pull request/merge request` (chấp nhận cả `create`, `open`, `mở`) khớp ở bất kỳ vị trí nào trong prompt.
 
 | Prompt | Skill |
 |---|---|
-| `commit` / `push` (at the start of the prompt or after `thì`, `rồi`...), `tạo commit`, `tạo branch` / `tạo nhánh`, `push code` / `đẩy nhánh` | `commit` |
-| `hotfix`, `rebase`, `cherry-pick`, `resolve conflict`, `merge develop`, `tạo release` / `tạo tag` | `commit` (opens `references/gitflow.md`; AI does not merge or tag) |
-| `tạo pr` / `tạo mr` / `tạo pull request` / `tạo merge request` | `pr-create` (your own PR/MR, always Draft) |
+| `commit` / `push` (đầu prompt hoặc sau `thì`, `rồi`...), `tạo commit`, `tạo branch` / `tạo nhánh`, `push code` / `đẩy nhánh` | `commit` |
+| `hotfix`, `rebase`, `cherry-pick`, `resolve conflict`, `merge develop`, `tạo release` / `tạo tag` | `commit` (mở `references/gitflow.md`; AI không merge, không tạo tag) |
+| `tạo pr` / `tạo mr` / `tạo pull request` / `tạo merge request` | `pr-create` (PR/MR của chính mình, luôn ở trạng thái Draft) |
 | `be:` | `be` |
 | `fe:` | `fe` |
-| `review:` / `review code` / `review diff` / `review thay đổi` / `review nhánh` / `review <URL>` / `review pr` / `review mr` / `review pull request` / `review merge request` | `code-review` (+ `pr-review` if the prompt mentions a PR/MR or a `/pull/`, `/merge_requests/` link; the phrase `tạo PR` does not count) |
-| `db:` / `database:` | `db-design` + the skill for the database engine (`postgresql` / `mongodb` / `redis`) |
-| `task:break <scr_*_raw.md>` / `task:break:<scr_*_raw.md>` (a path or just the file name) | `task-break` |
-| `cập nhật mô tả PR` / `cập nhật PR` / `xử lý` or `sửa theo comment review` (your own PR/MR) | `pr-update` (never marks Ready, approves, resolves threads, or merges) |
-| `context:` / `điền tech.md` / `cập nhật modules.md` / `cập nhật integrations.md` | `project-context` (writes only the three context files; repos read-only) |
+| `review:` / `review code` / `review diff` / `review thay đổi` / `review nhánh` / `review <URL>` / `review pr` / `review mr` / `review pull request` / `review merge request` | `code-review` (+ `pr-review` nếu prompt nhắc đến PR/MR hoặc có link `/pull/`, `/merge_requests/`; cụm `tạo PR` không tính) |
+| `db:` / `database:` | `db-design` + skill của database engine (`postgresql` / `mongodb` / `redis`) |
+| `task:break <scr_*_raw.md>` / `task:break:<scr_*_raw.md>` (đường dẫn hoặc chỉ tên file) | `task-break` |
+| `cập nhật mô tả PR` / `cập nhật PR` / `xử lý` hoặc `sửa theo comment review` (PR/MR của chính mình) | `pr-update` (không bao giờ đánh dấu Ready, approve, resolve thread hay merge) |
+| `context:` / `điền tech.md` / `cập nhật modules.md` / `cập nhật integrations.md` | `project-context` (chỉ ghi ba file context; repo chỉ đọc) |
 | `test:` | `testing` |
-| `migration:` / `migrate:` | `db-migration` + the skill for the database engine |
-| `security:` / `sec:` / `security review` / `rà soát bảo mật` | `owasp` (adds `authentication` / `authorization` only when the scope touches them) |
-| `code: TASK-<code>-<NN>` / `implement: TASK-<code>-<NN>` / `implement TASK-<code>-<NN>` / `triển khai TASK-...` | `code-generation` (reads the task first; stops and reports the Block line if the task has one) |
+| `migration:` / `migrate:` | `db-migration` + skill của database engine |
+| `security:` / `sec:` / `security review` / `rà soát bảo mật` | `owasp` (chỉ thêm `authentication` / `authorization` khi phạm vi chạm tới chúng) |
+| `code: TASK-<code>-<NN>` / `implement: TASK-<code>-<NN>` / `implement TASK-<code>-<NN>` / `triển khai TASK-...` | `code-generation` (đọc task trước; dừng lại và báo dòng Block nếu task có) |
 
-A prefix is only a shortcut that guarantees a skill is loaded; it is not required. A prompt without a prefix (for example "thêm field email vào DTO, validate cả FE và BE") still works normally; if the content mentions the backend/frontend/database layer (class names `*Service`/`*Controller`/`*Dto`, `nút`, `console`, `thêm cột ... vào bảng`, `query chậm`...), the hook adds a **conditional suggestion** to load `be` / `fe` / `db-design` (the `inference` section of `skill-routing.json`); it is not mandatory. For the database layer, the hook adds the engine skill inferred from the prompt or `tech.md`, or reminds Claude to ask the user if the engine cannot be determined. The `addons` section suggests `testing`, `authentication`, `authorization`, `owasp` by keyword, still following the conditions in `.claude/rules/skill-routing.md`. A keyword that is clear but gives no layer (for example "validate", "không được để trống", "tối đa 50 ký tự") makes the hook suggest both candidate skills (`fallbacks`, which also include the keyword `API`) so Claude decides which layer actually changes. When the prompt itself names both layers next to a validation keyword in uppercase (`validate cả FE và BE`, `FE và BE đều validate`; the `selected` section of `inference`), the analysis is unambiguous, so the hook lists `be` + `fe` and the references `be/references/dto-validation.md` and `fe/references/ui-utilities.md` as selected. This is still a suggestion, not a prefix: it applies when the work edits or reviews code, not to a question. If nothing matches, no skill is loaded and the prompt runs normally; while working, Claude may still load other skills or references when the task needs them.
+Prefix chỉ là lối tắt đảm bảo skill được load, không phải điều kiện bắt buộc. Prompt không có prefix (ví dụ "thêm field email vào DTO, validate cả FE và BE") vẫn chạy bình thường; nếu nội dung nhắc đến tầng backend/frontend/database (tên class `*Service`/`*Controller`/`*Dto`, `nút`, `console`, `thêm cột ... vào bảng`, `query chậm`...), hook thêm **gợi ý có điều kiện** để load `be` / `fe` / `db-design` (mục `inference` của `skill-routing.json`); gợi ý này không bắt buộc. Với tầng database, hook thêm skill engine suy ra từ prompt hoặc `tech.md`, hoặc nhắc Claude hỏi người dùng nếu không xác định được engine. Mục `addons` gợi ý `testing`, `authentication`, `authorization`, `owasp` theo từ khóa, vẫn tuân theo điều kiện trong `.claude/rules/skill-routing.md`. Từ khóa rõ ràng nhưng không chỉ ra tầng (ví dụ "validate", "không được để trống", "tối đa 50 ký tự") khiến hook gợi ý cả hai skill ứng viên (`fallbacks`, gồm cả từ khóa `API`) để Claude tự quyết định tầng nào thực sự thay đổi. Khi chính prompt nêu cả hai tầng bằng chữ in hoa cạnh một từ khóa validation (`validate cả FE và BE`, `FE và BE đều validate`; mục `selected` của `inference`), phân tích là không mơ hồ, nên hook liệt kê `be` + `fe` cùng các reference `be/references/dto-validation.md` và `fe/references/ui-utilities.md` là đã chọn. Đây vẫn là gợi ý, không phải prefix: chỉ áp dụng khi công việc sửa hoặc review code, không áp dụng cho câu hỏi. Nếu không khớp gì, không skill nào được load và prompt chạy bình thường; trong lúc làm, Claude vẫn có thể load thêm skill hoặc reference khi task cần.
 
-**Reference hints.** For a `be` / `fe` skill that is loaded or suggested, the hook matches keywords and synonyms (Vietnamese and English) in that skill's part of the prompt against the `references` section of `skill-routing.json`, then prints every matching `references/` or `examples/` file, with no cap on the count and the file with the most matching keywords first (for example "validate", "độ dài", "định dạng" ➜ `dto-validation.md` for `be`, `ui-utilities.md` for `fe`). With a prefix, a skill's part of the prompt runs from that prefix to the next one, so the keywords of `be:` do not pull in `fe` references and vice versa. These are only hints: the "Load more" table in `SKILL.md` remains the standard, and open only the files this work actually changes.
+**Gợi ý reference.** Với skill `be` / `fe` đã được load hoặc gợi ý, hook so khớp từ khóa và từ đồng nghĩa (tiếng Việt và tiếng Anh) trong phần prompt của skill đó với mục `references` của `skill-routing.json`, rồi in ra mọi file `references/` hoặc `examples/` khớp, không giới hạn số lượng, file khớp nhiều từ khóa nhất đứng đầu (ví dụ "validate", "độ dài", "định dạng" ➜ `dto-validation.md` cho `be`, `ui-utilities.md` cho `fe`). Khi có prefix, phần prompt của một skill kéo dài từ prefix đó đến prefix kế tiếp, nên từ khóa của `be:` không kéo theo reference của `fe` và ngược lại. Đây chỉ là gợi ý: bảng "Load more" trong `SKILL.md` vẫn là chuẩn, và chỉ mở những file mà công việc này thực sự thay đổi.
 
-Security skills load only when the change touches: login/token (`authentication`); authorization/tenant (`authorization`); or (`owasp`) untrusted input reaching a new sink (upload/import, user HTML/URL, a client filter passed into a query, a file path), sensitive data, configuration/security and dependencies, or a request for a security review. Routine DTO/form validation on FE and BE does not need `owasp`. Details: `.claude/rules/skill-routing.md`. To change a prefix or skill, edit `skill-routing.json`.
+Skill bảo mật chỉ được load khi thay đổi chạm tới: đăng nhập/token (`authentication`); phân quyền/tenant (`authorization`); hoặc (`owasp`) input không tin cậy đi tới một sink mới (upload/import, HTML/URL do người dùng nhập, filter từ client đưa vào query, đường dẫn file), dữ liệu nhạy cảm, cấu hình/bảo mật và dependency, hoặc yêu cầu review bảo mật. Validation DTO/form thông thường ở FE và BE không cần `owasp`. Chi tiết: `.claude/rules/skill-routing.md`. Muốn đổi prefix hoặc skill, sửa `skill-routing.json`.
+
+## Đề xuất
+
+Cấu hình model và effort nên dùng cho từng lệnh:
+
+| Lệnh | Model | Effort |
+|---|---|---|
+| `task:break` | Opus | medium |
