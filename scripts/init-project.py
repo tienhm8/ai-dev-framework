@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Initialize a project under projects/<slug>/.
 
-Creates CLAUDE.md and project.yaml from templates, the docs/ tree, context files
+Creates CLAUDE.md, README.md and project.yaml from templates, the docs/ tree, context files
 from templates/context, and syncs .claude/ from the framework. It does not create or
 clone any code repository: a project may take part in BE only, FE only, or both, and
 repos keep their real names. Clone them into projects/<slug>/ yourself afterwards.
@@ -61,6 +61,7 @@ def init_project(name: str, slug: str):
     try:
         values = {"PROJECT_NAME": name, "PROJECT_SLUG": slug}
         write_if_missing(project / "CLAUDE.md", render(TEMPLATES / "CLAUDE.md.tpl", values))
+        write_if_missing(project / "README.md", render(TEMPLATES / "README.md.tpl", values))
         write_if_missing(project / "project.yaml", render(TEMPLATES / "project.yaml.tpl", values))
 
         for folder in DOC_DIRS:
