@@ -24,7 +24,7 @@ ai-dev-framework/                       ◄ Framework root repo (shared company-
 │       ├── authentication/ authorization/ owasp/   ◄ Security, loaded only when needed
 │       ├── code-review/ pr-review/     ◄ Review a diff / review a PR (with templates)
 │       ├── testing/ code-generation/
-│       ├── task-break/                 ◄ Break raw SRS ➜ tasks by its headings (logic steps, tables, data sources, UI, actions classified by the prototype), Block lines citing file and Dòng (with template)
+│       ├── task-break/                 ◄ Break raw SRS ➜ Backend/Frontend/Fullstack tasks in 4 steps: extract SRS by headings, match the prototype (actions N/L/G/X/K), tasks with acceptance criteria, traceability (with template)
 │       ├── project-context/            ◄ Fill tech/modules/integrations from the repos and SRS (with a parsing script)
 │       ├── pr-update/                  ◄ Update your own PR description and handle review comments (with template)
 │       └── commit/                     ◄ Commit by Angular + Gitflow, message in Vietnamese
