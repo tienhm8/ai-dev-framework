@@ -1,6 +1,6 @@
 # AI Dev Framework
 
-**Spec-Driven Development Framework**: xây dựng phần mềm từ đặc tả; AI chia đặc tả thành các task trước khi viết bất kỳ dòng code nào.
+**Spec-Driven Development Framework**: AI chia đặc tả thành các task trước khi viết bất kỳ dòng code nào.
 
 Framework dùng chung cho các dự án của công ty: skill, command, template và script để khởi tạo và đồng bộ một dự án làm việc với AI.
 
@@ -66,11 +66,11 @@ ai-dev-framework/                       ◄ Repo gốc của framework (dùng ch
 
 ### Load skill theo prompt
 
-Hook `UserPromptSubmit` đọc `.claude/hooks/skill-routing.json` (nguồn duy nhất của bảng này) và bắt buộc Claude load skill khi prompt khớp một mẫu bên dưới. Hook quét **mọi** prefix trong prompt, nên một prompt có thể load nhiều skill (ví dụ `fe: ...` và `be: ...` cùng lúc). Các prefix `be:`, `fe:`, `review`, `db:`, `task:break`, `context:`, `test:`, `migration:`, `security:`, `code: TASK-...` và `commit` hợp lệ khi đứng đầu prompt, đầu dòng (kể cả sau bullet `-`, `*` hoặc số `1.`), sau `,` `;` `|`, hoặc sau `task`, `và`, `rồi`, `thì`, `xong`, `and`, `then`; nằm giữa văn bản thường (ví dụ `to be: ...`, `src/fe: ...`) thì không tính. Các cụm `tạo commit/branch/nhánh` và `tạo pr/mr/pull request/merge request` (chấp nhận cả `create`, `open`, `mở`) khớp ở bất kỳ vị trí nào trong prompt.
+Hook `UserPromptSubmit` đọc `.claude/hooks/skill-routing.json` bắt buộc Claude load skill khi prompt khớp mẫu bên dưới. Hook quét **mọi** prefix trong prompt để sử dụng skill tự động phù hợp
 
 | Prompt | Skill |
 |---|---|
-| `commit` / `push` (đầu prompt hoặc sau `thì`, `rồi`...), `tạo commit`, `tạo branch` / `tạo nhánh`, `push code` / `đẩy nhánh` | `commit` |
+| `commit` / `push`, `tạo commit`, `tạo branch` / `tạo nhánh`, `push code` / `đẩy nhánh` | `commit` |
 | `hotfix`, `rebase`, `cherry-pick`, `resolve conflict`, `merge develop`, `tạo release` / `tạo tag` | `commit` (mở `references/gitflow.md`; AI không merge, không tạo tag) |
 | `tạo pr` / `tạo mr` / `tạo pull request` / `tạo merge request` | `pr-create` (PR/MR của chính mình, luôn ở trạng thái Draft) |
 | `be:` | `be` |
@@ -85,12 +85,6 @@ Hook `UserPromptSubmit` đọc `.claude/hooks/skill-routing.json` (nguồn duy n
 | `security:` / `sec:` / `security review` / `rà soát bảo mật` | `owasp` (chỉ thêm `authentication` / `authorization` khi phạm vi chạm tới chúng) |
 | `code: TASK-<code>-<NN>` / `implement: TASK-<code>-<NN>` / `implement TASK-<code>-<NN>` / `triển khai TASK-...` | `code-generation` (đọc task trước; dừng lại và báo dòng Block nếu task có) |
 
-Prefix chỉ là lối tắt đảm bảo skill được load, không phải điều kiện bắt buộc. Prompt không có prefix (ví dụ "thêm field email vào DTO, validate cả FE và BE") vẫn chạy bình thường; nếu nội dung nhắc đến tầng backend/frontend/database (tên class `*Service`/`*Controller`/`*Dto`, `nút`, `console`, `thêm cột ... vào bảng`, `query chậm`...), hook thêm **gợi ý có điều kiện** để load `be` / `fe` / `db-design` (mục `inference` của `skill-routing.json`); gợi ý này không bắt buộc. Với tầng database, hook thêm skill engine suy ra từ prompt hoặc `tech.md`, hoặc nhắc Claude hỏi người dùng nếu không xác định được engine. Mục `addons` gợi ý `testing`, `authentication`, `authorization`, `owasp` theo từ khóa, vẫn tuân theo điều kiện trong `.claude/rules/skill-routing.md`. Từ khóa rõ ràng nhưng không chỉ ra tầng (ví dụ "validate", "không được để trống", "tối đa 50 ký tự") khiến hook gợi ý cả hai skill ứng viên (`fallbacks`, gồm cả từ khóa `API`) để Claude tự quyết định tầng nào thực sự thay đổi. Khi chính prompt nêu cả hai tầng bằng chữ in hoa cạnh một từ khóa validation (`validate cả FE và BE`, `FE và BE đều validate`; mục `selected` của `inference`), phân tích là không mơ hồ, nên hook liệt kê `be` + `fe` cùng các reference `be/references/dto-validation.md` và `fe/references/ui-utilities.md` là đã chọn. Đây vẫn là gợi ý, không phải prefix: chỉ áp dụng khi công việc sửa hoặc review code, không áp dụng cho câu hỏi. Nếu không khớp gì, không skill nào được load và prompt chạy bình thường; trong lúc làm, Claude vẫn có thể load thêm skill hoặc reference khi task cần.
-
-**Gợi ý reference.** Với skill `be` / `fe` đã được load hoặc gợi ý, hook so khớp từ khóa và từ đồng nghĩa (tiếng Việt và tiếng Anh) trong phần prompt của skill đó với mục `references` của `skill-routing.json`, rồi in ra mọi file `references/` hoặc `examples/` khớp, không giới hạn số lượng, file khớp nhiều từ khóa nhất đứng đầu (ví dụ "validate", "độ dài", "định dạng" ➜ `dto-validation.md` cho `be`, `ui-utilities.md` cho `fe`). Khi có prefix, phần prompt của một skill kéo dài từ prefix đó đến prefix kế tiếp, nên từ khóa của `be:` không kéo theo reference của `fe` và ngược lại. Đây chỉ là gợi ý: bảng "Load more" trong `SKILL.md` vẫn là chuẩn, và chỉ mở những file mà công việc này thực sự thay đổi.
-
-Skill bảo mật chỉ được load khi thay đổi chạm tới: đăng nhập/token (`authentication`); phân quyền/tenant (`authorization`); hoặc (`owasp`) input không tin cậy đi tới một sink mới (upload/import, HTML/URL do người dùng nhập, filter từ client đưa vào query, đường dẫn file), dữ liệu nhạy cảm, cấu hình/bảo mật và dependency, hoặc yêu cầu review bảo mật. Validation DTO/form thông thường ở FE và BE không cần `owasp`. Chi tiết: `.claude/rules/skill-routing.md`. Muốn đổi prefix hoặc skill, sửa `skill-routing.json`.
-
 ## Đề xuất
 
 Cấu hình model và effort nên dùng cho từng lệnh:
@@ -98,3 +92,52 @@ Cấu hình model và effort nên dùng cho từng lệnh:
 | Lệnh | Model | Effort |
 |---|---|---|
 | `task:break` | Opus | medium |
+
+## Cách dùng script
+
+### Quy trình thường dùng
+
+```bash
+# 1. Tạo dự án
+python3 scripts/init-project.py --name "Tài chính - Kế toán" --slug fin-acc
+
+# 2. Clone repo code theo vai trò bạn tham gia vào projects/fin-acc/ (xem mục init-project.py)
+
+# 3. Đặt SRS (.xlsx) và prototype.html vào projects/fin-acc/docs/inputs/
+
+# 4. Phân tích SRS
+python3 scripts/sync-srs.py projects/fin-acc
+
+# 5. Về sau, khi framework có skill/rule mới
+python3 scripts/sync-framework.py projects/fin-acc --apply
+```
+
+### init-project.py
+
+```bash
+python3 scripts/init-project.py --name "<tên hiển thị>" --slug <slug>
+```
+
+| Tham số | Bắt buộc | Mô tả |
+|---|---|---|
+| `--name` | Có | Tên hiển thị của dự án |
+| `--slug` | Có | Tên thư mục; chỉ gồm chữ cái, chữ số, `-`, `_` |
+
+### sync-srs.py
+
+```bash
+python3 scripts/sync-srs.py projects/<slug>
+```
+
+### sync-framework.py
+
+```bash
+python3 scripts/sync-framework.py projects/<slug>            # chạy thử, không ghi gì
+python3 scripts/sync-framework.py projects/<slug> --apply    # ghi thay đổi
+python3 scripts/sync-framework.py projects/<slug> --apply --overwrite
+```
+
+| Tham số | Mô tả |
+|---|---|
+| `--apply` | Ghi thay đổi; mặc định chỉ chạy thử (dry run) |
+| `--overwrite` | Ghi đè các file đã bị sửa tay trong dự án |
