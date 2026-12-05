@@ -30,6 +30,7 @@ ai-dev-framework/                       ◄ Repo gốc của framework (dùng ch
 │       └── commit/                     ◄ Commit theo Angular + Gitflow, message bằng tiếng Việt
 ├── templates/                          ◄ File mẫu được script init/sync copy vào dự án
 │   ├── CLAUDE.md.tpl                   ◄ Hướng dẫn AI cấp dự án
+│   ├── README.md.tpl                   ◄ README dự án: bảng prompt ➜ skill, đề xuất model/effort
 │   ├── project.yaml.tpl                ◄ Định danh dự án và các repo FE/BE mà dự án tham gia
 │   └── context/                        ◄ File mẫu rỗng có sẵn cấu trúc bảng/mục
 │       ├── tech.md
@@ -42,6 +43,7 @@ ai-dev-framework/                       ◄ Repo gốc của framework (dùng ch
 └── projects/                           ◄ Chứa toàn bộ dự án thật (framework gitignore thư mục này)
     └── fin-acc/                        ◄ Ví dụ: dự án Tài chính - Kế toán (mở thư mục này trong VSCode)
         ├── CLAUDE.md                   ◄ Sinh từ template, chứa rule riêng của dự án
+        ├── README.md                   ◄ Sinh từ template, bảng prompt ➜ skill, đề xuất model/effort
         ├── project.yaml                ◄ Khai báo các repo đã clone: be_repo / fe_repo (điền sau khi clone)
         ├── .claude/                    ◄ Tự động đồng bộ từ framework (không dùng symlink)
         ├── <repo-be>/                  ◄ Source code Backend, clone thủ công, giữ nguyên tên repo thật (chỉ khi dự án tham gia BE)
@@ -63,35 +65,6 @@ ai-dev-framework/                       ◄ Repo gốc của framework (dùng ch
             └── designs/                ◄ Thiết kế database do lệnh "db:" viết ra
                 └── db_3.6.md
 ```
-
-### Load skill theo prompt
-
-Hook `UserPromptSubmit` đọc `.claude/hooks/skill-routing.json` bắt buộc Claude load skill khi prompt khớp mẫu bên dưới. Hook quét **mọi** prefix trong prompt để sử dụng skill tự động phù hợp
-
-| Prompt | Skill |
-|---|---|
-| `commit` / `push`, `tạo commit`, `tạo branch` / `tạo nhánh`, `push code` / `đẩy nhánh` | `commit` |
-| `hotfix`, `rebase`, `cherry-pick`, `resolve conflict`, `merge develop`, `tạo release` / `tạo tag` | `commit` (mở `references/gitflow.md`; AI không merge, không tạo tag) |
-| `tạo pr` / `tạo mr` / `tạo pull request` / `tạo merge request` | `pr-create` (PR/MR của chính mình, luôn ở trạng thái Draft) |
-| `be:` | `be` |
-| `fe:` | `fe` |
-| `review:` / `review code` / `review diff` / `review thay đổi` / `review nhánh` / `review <URL>` / `review pr` / `review mr` / `review pull request` / `review merge request` | `code-review` (+ `pr-review` nếu prompt nhắc đến PR/MR hoặc có link `/pull/`, `/merge_requests/`; cụm `tạo PR` không tính) |
-| `db:` / `database:` | `db-design` + skill của database engine (`postgresql` / `mongodb` / `redis`) |
-| `task:break <scr_*_raw.md>` / `task:break:<scr_*_raw.md>` (đường dẫn hoặc chỉ tên file) | `task-break` |
-| `cập nhật mô tả PR` / `cập nhật PR` / `xử lý` hoặc `sửa theo comment review` (PR/MR của chính mình) | `pr-update` (không bao giờ đánh dấu Ready, approve, resolve thread hay merge) |
-| `context:` / `điền tech.md` / `cập nhật modules.md` / `cập nhật integrations.md` | `project-context` (chỉ ghi ba file context; repo chỉ đọc) |
-| `test:` | `testing` |
-| `migration:` / `migrate:` | `db-migration` + skill của database engine |
-| `security:` / `sec:` / `security review` / `rà soát bảo mật` | `owasp` (chỉ thêm `authentication` / `authorization` khi phạm vi chạm tới chúng) |
-| `code: TASK-<code>-<NN>` / `implement: TASK-<code>-<NN>` / `implement TASK-<code>-<NN>` / `triển khai TASK-...` | `code-generation` (đọc task trước; dừng lại và báo dòng Block nếu task có) |
-
-## Đề xuất
-
-Cấu hình model và effort nên dùng cho từng lệnh:
-
-| Lệnh | Model | Effort |
-|---|---|---|
-| `task:break` | Opus | medium |
 
 ## Cách dùng script
 
