@@ -8,27 +8,7 @@
 | Additional reading | Prototype greps, ref `DS-xx`, target raws read (and which Dòng), 9.2, context |
 | Not read | Empty or missing files, broken images, or "Không" |
 
-## 1. Requirements (step 1)
-One row per bullet of the raw. Kind: Mục tiêu / Phân quyền / Trạng thái / Luồng / Trường dữ liệu / Quy tắc / Công thức / Validate / Ngoại lệ / Message / Dữ liệu.
-
-| ID | Code · Source | Kind | Requirement (as the SRS states it) | Prototype (step 2) |
-|---|---|---|---|---|
-| R01 | `B1` · Dòng 17 | Luồng | | <control / popup / state>, or "Không có" |
-
-## 2. Work items and actions
-| # | Heading | Work item | Raw `Dòng` | Tasks |
-|---|---|---|---|---|
-| 1 | Logic B1 | <step text> | 17 | TASK-<code>-NN |
-| 2 | Bảng dữ liệu | <tables> | 24–28 | TASK-<code>-NN |
-| 3 | Nguồn dữ liệu | <DS-xx> | 31 | TASK-<code>-NN |
-| 4 | Giao diện | Dựng màn theo prototype | 35, 79–… | TASK-<code>-NN |
-| 5 | Hành động = <X> | <N / L / G / X / K> → <target screen or "tại màn"> | 95, 106 | TASK-<code>-NN or "Link trong TASK-<code>-NN" |
-
-| Action | Shown when (status · role) | Section 5 / 6 `Dòng` | Prototype (`data-go` / `data-toast`, popup) | Target shows row data? | Type | Target check (entry condition, role) |
-|---|---|---|---|---|---|---|
-| <X> | <status · role> | <Dòng> | `data-go="<target>"` | Có / Không: <what> | N / L / G / X / K | OK, or Block: <file · Dòng> |
-
-## 3. Tasks
+## 1. Tasks
 ### <#>. <work item>
 
 #### TASK-<code>-01
@@ -55,7 +35,30 @@ One row per bullet of the raw. Kind: Mục tiêu / Phân quyền / Trạng thái
 <!-- A blocked task: one Block line per gap -->
 - **Block:** `<file> · Dòng N` và `<other file> · Dòng N`: <what is missing or conflicts>
 
-## 4. Traceability (step 4)
+## 2. Tracking and reconciliation
+Supporting tables for tracking and reconciliation: what the SRS requires, how it maps to tasks, and what is left out.
+
+### 2.1. Requirements (step 1)
+One row per bullet of the raw. Kind: Mục tiêu / Phân quyền / Trạng thái / Luồng / Trường dữ liệu / Quy tắc / Công thức / Validate / Ngoại lệ / Message / Dữ liệu.
+
+| ID | Code · Source | Kind | Requirement (as the SRS states it) | Prototype (step 2) |
+|---|---|---|---|---|
+| R01 | `B1` · Dòng 17 | Luồng | | <control / popup / state>, or "Không có" |
+
+### 2.2. Work items and actions
+| # | Heading | Work item | Raw `Dòng` | Tasks |
+|---|---|---|---|---|
+| 1 | Logic B1 | <step text> | 17 | TASK-<code>-NN |
+| 2 | Bảng dữ liệu | <tables> | 24–28 | TASK-<code>-NN |
+| 3 | Nguồn dữ liệu | <DS-xx> | 31 | TASK-<code>-NN |
+| 4 | Giao diện | Dựng màn theo prototype | 35, 79–… | TASK-<code>-NN |
+| 5 | Hành động = <X> | <N / L / G / X / K> → <target screen or "tại màn"> | 95, 106 | TASK-<code>-NN or "Link trong TASK-<code>-NN" |
+
+| Action | Shown when (status · role) | Section 5 / 6 `Dòng` | Prototype (`data-go` / `data-toast`, popup) | Target shows row data? | Type | Target check (entry condition, role) |
+|---|---|---|---|---|---|---|
+| <X> | <status · role> | <Dòng> | `data-go="<target>"` | Có / Không: <what> | N / L / G / X / K | OK, or Block: <file · Dòng> |
+
+### 2.3. Traceability (step 4)
 | Requirement | Tasks |
 |---|---|
 | R01 | TASK-<code>-01, TASK-<code>-03 |
@@ -78,7 +81,7 @@ Prototype có, SRS không quy định (not built). Write "Không" if there are n
 |---|---|
 | | |
 
-## 5. Parallel
+### 2.4. Parallel
 Computed from `Depends on` only: the repo is not read at this stage, so tasks that change the same file are not detected. A task with a `Block`, or that depends on one, is not in a wave.
 
 | Wave | Tasks (can start together) | Starts after |
@@ -88,7 +91,7 @@ Computed from `Depends on` only: the repo is not read at this stage, so tasks th
 Not runnable yet: TASK-<code>-NN (`<file> · Dòng N`), or "Không".
 Longest chain: TASK-<code>-NN → TASK-<code>-NN → TASK-<code>-NN
 
-## 6. Screens to break separately
+### 2.5. Screens to break separately
 Targets of type N actions and plain navigation that have their own raw, and targets of type L whose UI is not built here. Write "Không" if there are none.
 - `task:break:<target screen file>`
 
