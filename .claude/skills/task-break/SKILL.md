@@ -83,6 +83,8 @@ Each work item from step 1 becomes a `### <work item>` heading under `## Tasks` 
 - When only part of a work item is blocked, split that part into its own task so the rest can run. Drop layers `tech.md` does not use.
 
 ### Fields of a task (all required)
+Each task starts with a `#### TASK-<code>-<NN>` heading and uses no heading inside its block (fields are bullets, as in the template): `code:` reads one task from its heading to the next one, so the task must hold everything it needs.
+
 | Field | Content |
 |---|---|
 | Type | Backend / Frontend / Fullstack |
