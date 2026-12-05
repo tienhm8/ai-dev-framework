@@ -10,7 +10,7 @@ Triggered by `code: <TASK-ID>`, `implement: <TASK-ID>`, or `implement TASK-<code
 Where it sits: `task:break` → **`code:`** → `tạo commit` → `tạo pr`. Project rule: no code before a task in `docs/outputs/tasks/`.
 
 ## Gate: stop and ask if any check fails
-1. **Task.** The argument is `TASK-<code>-<NN>` (or a tasks file plus an ID). Open its block in `docs/outputs/tasks/scr_<code>_tasks.md`: `Task`, `Source`, `Depends on`, `Block`. Missing ID, not found, or several matches: ask; do not guess. One run covers one task.
+1. **Task.** The argument is `TASK-<code>-<NN>` (or a tasks file plus an ID). Open its block in `docs/outputs/tasks/scr_<code>_tasks.md`: `Type`, `Source`, the business rules, input/output, exceptions, UI behavior, `Acceptance criteria`, `Depends on`, `Scope`, `Block`. Missing ID, not found, or several matches: ask; do not guess. One run covers one task.
 2. **Block.** A task with a `Block` line other than "Không", or whose `Depends on` task has one: do not implement it; report the Block line (file · Dòng). AI does not remove a Block; the BA's answer goes into the tasks file first (re-run `task:break`).
 3. **Source.** Re-read the `Source` lines in the raw md (and the raw of any referenced screen). The SRS wins over the prototype and over the task text; if they differ, stop and say where.
 4. **Dependencies.** Each task or contract this one needs (a table, an API, a mock) must exist in the repo or be a done task. Check the repo, not the task table. If the code is missing, stop and name it.
@@ -18,7 +18,7 @@ Where it sits: `task:break` → **`code:`** → `tạo commit` → `tạo pr`. P
 6. **Repo.** The layer's repo must be declared in `project.yaml` and exist on disk. Otherwise stop for that layer.
 
 ## Load the layer skills
-Load only the skills for the layer the task changes (see [skill-routing.md](../../rules/skill-routing.md)):
+Load only the skills for the layer the task changes, read from its `Type` and `Scope` (Backend touching tables → `db` + `be`; Fullstack → `be` + `fe`; see [skill-routing.md](../../rules/skill-routing.md)):
 
 | Task layer | Load |
 |---|---|
@@ -31,11 +31,11 @@ Load only the skills for the layer the task changes (see [skill-routing.md](../.
 A layer skill's rules win over habit; this skill adds the task discipline below.
 
 ## Implement
-1. Turn the task's flow into a checklist: trigger, each validation, the result, the message wording, the next screen, the failure case. Each item gets a check.
+1. Turn the task's `Acceptance criteria` into a checklist, adding any rule, exception, or UI state of the task they miss. Each item gets a check. A field marked `SRS chưa quy định` is not filled in by you: stop and ask.
 2. Before writing, open the nearest working module or screen of the same kind, its tests, and the call sites you will change. Follow its structure, naming, and error contract; do not invent a parallel pattern. Record the paths you read and `git rev-parse --short HEAD`.
 3. A contract another layer will call (route, field names, error body) is decided by the layer written first, taken from the `Source` lines: field names from SRS section 4, messages from section 6. Write it into the handover so the next task reuses it, and do not change it later without telling the user.
 4. Make the smallest change that meets the task. Out of scope stays out: no unrelated refactors, no dependency upgrades, no formatter runs over untouched files. Changes to rules, skills, workflows, CI, or permissions are a separate Task and PR. A good idea that is out of scope goes to the handover as a suggestion.
-5. Write the tests with the code, not after: the success flow, each validation failure, the failure case the task names, and a wrong-role or wrong-status case when the task involves them. Use synthetic data and local, disposable services only.
+5. Write the tests with the code, not after: one per acceptance criterion (success flow, each validation failure, each exception), and a wrong-role or wrong-status case when the task involves them. Use synthetic data and local, disposable services only.
 6. Handle errors at the boundary with the SRS message text. Do not log or return secrets, tokens, or personal data.
 7. If the repo contradicts the task, or the SRS is silent on something the code needs, **stop**, say what differs and what you would do, and let the user decide. Never silently rewrite the task.
 
