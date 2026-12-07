@@ -22,6 +22,7 @@ For a small change following an existing feature, start here and in that feature
 | Task | Open when needed |
 |---|---|
 | Add a module, change provider ownership, or wire DI | [Module design](references/module-design.md), [dependency injection](references/dependency-injection.md), [UserModule example](examples/module-example.md) |
+| Add an entity or model, a column that refers to another record, or a lookup by id | [Primary key `_id`](references/postgres-sequelize.md#primary-key-_id) |
 | Add or change a repository, query, or transaction | [Controller, service, and repository](references/controller-service-repository.md); for the SQL adapter also [PostgreSQL with Sequelize](references/postgres-sequelize.md); load the `postgresql`, `mongodb`, or `redis` skill only for work specific to that adapter |
 | Change request validation or error behavior | [DTO validation](references/dto-validation.md) or [exception handling](references/exception-handling.md), as applicable |
 | Change JWT, Keycloak SSO, role checks, or data-partition scope | [Authentication and data partition](references/authentication.md); also load the `authentication` or `authorization` skill when changing that mechanism (see [skill-routing](../../rules/skill-routing.md)) |

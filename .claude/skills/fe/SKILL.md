@@ -27,6 +27,7 @@ For a small change that follows an existing screen, this file and that screen ar
 | Task | Open when needed |
 |---|---|
 | Add or change a form, modal, drawer, table, tree, filter, or pagination | [Forms and tables](references/forms-tables.md) |
+| Type a record, set a table `rowKey`, or pass a record id to an edit, delete, or filter | [Record keys (`_id`)](references/forms-tables.md#record-keys-_id) |
 | Add or change a route, menu, locale key, access rule, or session behavior | [Routing and access](references/routing-access.md) |
 | Change an API call, model, request lifecycle, or the Axios client | [Data fetching](references/data-fetching.md) |
 | Add a form rule, show a date, render HTML, or open a link | [UI utilities](references/ui-utilities.md) |
