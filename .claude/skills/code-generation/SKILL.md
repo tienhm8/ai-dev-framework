@@ -47,11 +47,21 @@ Run what the layer skills list, starting with the targeted checks, then the rela
 - A green build proves it compiles, not that the behavior is right. State only what you exercised.
 
 ## Self-review before handover
-Compare `git diff --stat` and the diff with the task: every changed file serves the flow, and any other file is listed as a deviation; every checklist item has evidence or is marked not verified; no `.env*`, secret, real data, debug output, or commented-out code; no AI attribution lines in code or comments.
+Compare `git diff --stat` and the diff with the task: every changed file serves the flow and has a row in the handover table, and any other file is listed as a deviation; every checklist item has evidence or is marked not verified; no `.env*`, secret, real data, debug output, or commented-out code; no AI attribution lines in code or comments.
 
 ## Handover
 Do **not** commit, push, or open a PR here. Report:
-- Task, branch, and the files changed (added or modified).
+- Task and branch.
+- **Thay đổi và nghiệp vụ xử lý**: one row per file, taken from `git status --short` and `git diff --stat` (never from memory), in the table below. It is what the reviewer reads before the diff, and `pr-create` copies it into section 4 of the PR.
+
+  | File | Loại | Nghiệp vụ xử lý | Nguồn | Vị trí |
+  |---|---|---|---|---|
+  | `be/src/<module>/<file>.ts` | Thêm / Sửa / Xóa | What business behavior this file now enforces or shows, in one or two Vietnamese sentences (rule, condition, message), not a restatement of the code | `BR-..`, `AC-..`, SRS section/step, or prototype line from the task | `<file>:<line>-<line>` of the relevant code |
+
+  - **Nguồn** cites only a rule, criterion, or `Source` line that exists in the task block. A row with no such source says `Quyết định kỹ thuật` and why, so the reviewer sees what AI decided on its own. A file that serves no task item is listed as a deviation, not given an invented source.
+  - A test file names the AC or rule it checks and the case (success, each failure, wrong role or status).
+  - A frontend row that only hides or disables a control says so, and names the backend row that enforces the rule, if any.
+  - Code comments: add one only where the rule is not evident from the code, citing its source (e.g. `// BR-03 (SRS 3.2 B4): ...`). Do not comment every changed line.
 - Per checklist item: the check that shows it, with command and result, or "not verified" and why.
 - Checks run, failed, and not run, with the environment.
 - Contracts created or used (route, fields, messages), deviations, decisions made, and questions that need a person; for a change in a service boundary or contract, say so plainly.

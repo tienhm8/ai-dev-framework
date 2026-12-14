@@ -51,8 +51,9 @@ The targeted test, then the related suite and the layer's lint/type check in rea
 ## Handover (replaces the task file for the PR)
 Do not commit or push here. Report, short:
 - Bug report: the canonical ticket ID and the bug list file it came from, or "không có ticket" with the slug; where / actual / expected as stated before the fix; the images or file read.
-- Branch, files changed.
+- Branch.
 - Cause (`file:line`) and the fix in one or two sentences.
+- **Thay đổi và nghiệp vụ xử lý**: one row per file from `git status --short` and `git diff --stat` (never from memory), same columns as in [`code-generation`](../code-generation/SKILL.md) Handover: `File | Loại | Nghiệp vụ xử lý | Nguồn | Vị trí`. **Nguồn** is the canonical ticket ID, or `Kết quả mong muốn` (the expected result stated before the fix) when there is no ticket; the test row names the reproduction it covers. `pr-create` copies this table into section 4 of the PR.
 - Acceptance check: the reproduction from step 2, before (fails) → after (passes), with command and result.
 - Checks run / not run; any behavior change beyond the report (should be none).
 - Next step: `tạo commit`, then `tạo pr`. With a ticket: `TASK-ID: <TICKET-ID>`, PR title `<TICKET-ID>: <summary>`. Without one: `TASK-ID: Không có (mô tả lỗi)`, PR title `fix: <summary>`. `pr-create` fills section 1 of the template from this handover.
