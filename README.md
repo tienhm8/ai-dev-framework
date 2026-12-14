@@ -45,7 +45,7 @@ ai-dev-framework/                       ◄ Repo gốc của framework (dùng ch
     └── fin-acc/                        ◄ Ví dụ: dự án Tài chính - Kế toán (mở thư mục này trong VSCode)
         ├── CLAUDE.md                   ◄ Sinh từ template, chứa rule riêng của dự án
         ├── README.md                   ◄ Sinh từ template, bảng prompt ➜ skill, đề xuất model/effort
-        ├── project.yaml                ◄ Khai báo các repo đã clone: be_repo / fe_repo (điền sau khi clone)
+        ├── project.yaml                ◄ Khai báo các repo đã clone: be_repo / fe_repo (điền sau khi clone); bug_sources khi có nhiều file bug
         ├── .claude/                    ◄ Tự động đồng bộ từ framework (không dùng symlink)
         ├── <repo-be>/                  ◄ Source code Backend, clone thủ công, giữ nguyên tên repo thật (chỉ khi dự án tham gia BE)
         ├── <repo-fe>/                  ◄ Source code Frontend, clone thủ công, giữ nguyên tên repo thật (chỉ khi dự án tham gia FE)
@@ -92,7 +92,7 @@ python3 scripts/sync-framework.py projects/fin-acc --apply
 | Loại việc | Đầu vào bắt buộc | Lệnh |
 |---|---|---|
 | Tính năng mới | SRS (`.xlsx`), prototype (`.html`) hoặc cả hai trong `docs/inputs/` | `task:break <scr_*_raw.md>` (hoặc `task:break <mã màn>` khi chỉ có prototype) ➜ `code: TASK-...` |
-| Sửa lỗi | File BUG / ticket, **hoặc** mô tả lỗi (ảnh chụp, tên màn hình, hiện tượng) + kết quả mong muốn; mã ticket không bắt buộc | `fix: ...` (không cần task); lỗi không nhỏ hoặc thực chất là tính năng mới thì AI dừng và hỏi |
+| Sửa lỗi | File BUG / ticket, **hoặc** mô tả lỗi (ảnh chụp, tên màn hình, hiện tượng) + kết quả mong muốn; mã ticket không bắt buộc; nhiều file bug trùng ID thì khai báo mã cho từng file trong `bug_sources` (`project.yaml`) và gõ kèm mã, VD `fix: KNTT BUG-001` | `fix: ...` (không cần task); lỗi không nhỏ hoặc thực chất là tính năng mới thì AI dừng và hỏi |
 
 ### init-project.py
 
