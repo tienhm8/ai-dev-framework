@@ -109,6 +109,13 @@
       "notes": ["Read the task (docs/outputs/tasks/) first; if it has a Block line, stop and report it. Load `be` / `fe` / `db-design` by the task's layer."]
     },
     {
+      "id": "fix:",
+      "pattern": "(?:{HEAD}|{LINE}|{SEP})(?:fix|bug|bugfix|sửa\\s+lỗi)\\s*:",
+      "segment": true,
+      "skills": ["quick-fix"],
+      "notes": ["Small-bug lane without a task file: check the quick-fix gate first; if the fix is not small, stop and propose task:break / code:. Load only the layer skill (`be` or `fe`) the fix touches."]
+    },
+    {
       "id": "gitflow",
       "pattern": "(?<![\\w])(?:hotfix|rebase|cherry[\\s-]?pick|(?:resolve|giải\\s+quyết|xử\\s+lý|fix)\\s+conflicts?|merge\\s+(?:develop|master|main|release)|nhánh\\s+release|(?:tạo|cắt|create|cut)\\s+(?:release|tag|hotfix)|tag\\s+v?\\d[\\d.]*)(?![\\w])|(?<![\\w/])release/\\S+",
       "skills": ["commit"],

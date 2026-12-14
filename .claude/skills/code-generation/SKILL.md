@@ -7,7 +7,7 @@ description: "Implement one task from docs/outputs/tasks: check the task, its Bl
 
 Triggered by `code: <TASK-ID>`, `implement: <TASK-ID>`, or `implement TASK-<code>-<NN>`. Turns **one** task into code. This skill sequences the work; how to write code in a layer lives in the layer skills, so do not restate it here. Hard limits: [git-workflow.md](../../rules/git-workflow.md). How to report checks: [validation-evidence.md](../../rules/validation-evidence.md).
 
-Where it sits: `task:break` → **`code:`** → `tạo commit` → `tạo pr`. Project rule: no code before a task in `docs/outputs/tasks/`.
+Where it sits: `task:break` → **`code:`** → `tạo commit` → `tạo pr`. Project rule: no code before a task in `docs/outputs/tasks/`. Exception: a small, reproducible bug with a ticket goes through [`quick-fix`](../quick-fix/SKILL.md) (`fix:`) with no task file.
 
 ## Gate: stop and ask if any check fails
 1. **Task.** The argument is `TASK-<code>-<NN>` (or a tasks file plus an ID). Read **only that task's block** in `docs/outputs/tasks/scr_<code>_tasks.md`, not the whole file: `grep -n '^#\{2,4\} ' <file>` lists the headings with line numbers; read from the `#### TASK-<code>-<NN>` heading up to the next heading (Read with `offset` / `limit`). The block holds `Type`, `Source`, the business rules, input/output, exceptions, UI behavior, `Acceptance criteria`, `Depends on`, `Scope`, `Block`. The other sections of the file (requirements, traceability, parallel waves) are for the BA and Tech Lead; do not read them. Missing ID, not found, or several matches: ask; do not guess. One run covers one task.
