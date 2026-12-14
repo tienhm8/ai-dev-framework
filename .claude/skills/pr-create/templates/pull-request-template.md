@@ -29,6 +29,11 @@
 ## 4. Phạm vi (*)
 - Trong phạm vi:
 - Ngoài phạm vi (cố ý không làm):
+- File thay đổi và nghiệp vụ xử lý (lấy từ diff; Nguồn là BR/AC/mục SRS/ticket, hoặc "Quyết định kỹ thuật"):
+
+| File | Loại | Nghiệp vụ xử lý | Nguồn | Vị trí |
+|---|---|---|---|---|
+| | Thêm / Sửa / Xóa | | | `file:dòng` |
 
 ## 5. Kiểm thử (*)
 PR do AI tạo: dẫn chiếu gói bàn giao, không chép lại. PR do người làm: điền bên dưới.
