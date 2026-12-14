@@ -52,16 +52,15 @@ Compare `git diff --stat` and the diff with the task: every changed file serves 
 ## Handover
 Do **not** commit, push, or open a PR here. Report:
 - Task and branch.
-- **Thay đổi và nghiệp vụ xử lý**: one row per file, taken from `git status --short` and `git diff --stat` (never from memory), in the table below. It is what the reviewer reads before the diff, and `pr-create` copies it into section 4 of the PR.
+- **Thay đổi và nghiệp vụ xử lý**: one row per file from `git status --short` / `git diff --stat`, never from memory; `pr-create` copies it into PR section 4.
 
   | File | Loại | Nghiệp vụ xử lý | Nguồn | Vị trí |
   |---|---|---|---|---|
-  | `be/src/<module>/<file>.ts` | Thêm / Sửa / Xóa | What business behavior this file now enforces or shows, in one or two Vietnamese sentences (rule, condition, message), not a restatement of the code | `BR-..`, `AC-..`, SRS section/step, or prototype line from the task | `<file>:<line>-<line>` of the relevant code |
+  | `<path>` | Thêm / Sửa / Xóa | The business behavior it now enforces or shows (rule, condition, message), 1–2 Vietnamese sentences, not a code paraphrase | `BR-..` / `AC-..` / SRS step / prototype line from the task | `<file>:<line>-<line>` |
 
-  - **Nguồn** cites only a rule, criterion, or `Source` line that exists in the task block. A row with no such source says `Quyết định kỹ thuật` and why, so the reviewer sees what AI decided on its own. A file that serves no task item is listed as a deviation, not given an invented source.
-  - A test file names the AC or rule it checks and the case (success, each failure, wrong role or status).
-  - A frontend row that only hides or disables a control says so, and names the backend row that enforces the rule, if any.
-  - Code comments: add one only where the rule is not evident from the code, citing its source (e.g. `// BR-03 (SRS 3.2 B4): ...`). Do not comment every changed line.
+  - **Nguồn** only cites what the task block contains; otherwise `Quyết định kỹ thuật` + why. A file serving no task item is a deviation.
+  - Test rows: the AC and case covered. Frontend rows that only hide a control say so and name the enforcing backend row.
+  - Code comments only where a rule is not evident from the code, with its source (`// BR-03 (SRS 3.2 B4): ...`).
 - Per checklist item: the check that shows it, with command and result, or "not verified" and why.
 - Checks run, failed, and not run, with the environment.
 - Contracts created or used (route, fields, messages), deviations, decisions made, and questions that need a person; for a change in a service boundary or contract, say so plainly.

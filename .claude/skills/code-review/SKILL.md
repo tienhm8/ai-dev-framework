@@ -13,7 +13,7 @@ Applies when the change comes with a PR/MR description. For a local diff with no
 
 Read the PR description first. Do not review the code and state what is missing if any of these is absent:
 
-- Task (or, for a bug fix through `quick-fix`, the bug report — ticket or description with the expected result — with reproduction steps and cause), acceptance criteria, and what problem the change solves.
+- Task (for a `quick-fix`: the bug report with expected result, reproduction, and cause), acceptance criteria, and what problem the change solves.
 - Whether it changes behavior or only refactors, and what is out of scope.
 - What it affects: data or schema, API contract, jobs or events, cache, configuration, access control.
 - How it was tested: command, result, or CI link, on the current head SHA.
