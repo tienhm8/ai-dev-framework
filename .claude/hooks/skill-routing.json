@@ -113,7 +113,7 @@
       "pattern": "(?:{HEAD}|{LINE}|{SEP})(?:fix|bug|bugfix|sửa\\s+lỗi)\\s*:",
       "segment": true,
       "skills": ["quick-fix"],
-      "notes": ["Bug lane without a task file, SRS, or prototype: the input is a BUG file / ticket, or a description (screenshot or screen) plus the expected result; a ticket ID is optional, never invented. Check the quick-fix gate first; if the fix is not small or is really a new feature, stop and ask. Load only the layer skill (`be` or `fe`) the fix touches."]
+      "notes": ["Bug lane, no task file: a ticket / BUG file, or a description plus the expected result; never invent a ticket ID. Apply the quick-fix gate first. Load only the layer skill (`be` or `fe`) the fix touches."]
     },
     {
       "id": "gitflow",
