@@ -15,13 +15,13 @@ Hook `UserPromptSubmit` đọc `.claude/hooks/skill-routing.json` bắt buộc C
 | `fe:` | `fe` |
 | `review:` / `review code` / `review diff` / `review thay đổi` / `review nhánh` / `review <URL>` / `review pr` / `review mr` / `review pull request` / `review merge request` | `code-review` (+ `pr-review` nếu prompt nhắc đến PR/MR hoặc có link `/pull/`, `/merge_requests/`; cụm `tạo PR` không tính) |
 | `db:` / `database:` | `db-design` + skill của database engine (`postgresql` / `mongodb` / `redis`) |
-| `task:break <scr_*_raw.md>` / `task:break:<scr_*_raw.md>` (đường dẫn hoặc chỉ tên file) | `task-break` |
+| `task:break <scr_*_raw.md>` / `task:break:<scr_*_raw.md>` (đường dẫn hoặc chỉ tên file); dự án chỉ có prototype: `task:break <mã màn>` | `task-break` (tính năng mới: cần SRS, prototype hoặc cả hai) |
 | `cập nhật mô tả PR` / `cập nhật PR` / `xử lý` hoặc `sửa theo comment review` (PR/MR của chính mình) | `pr-update` (không bao giờ đánh dấu Ready, approve, resolve thread hay merge) |
 | `context:` / `điền tech.md` / `cập nhật modules.md` / `cập nhật integrations.md` | `project-context` (chỉ ghi ba file context; repo chỉ đọc) |
 | `test:` | `testing` |
 | `migration:` / `migrate:` | `db-migration` + skill của database engine |
 | `security:` / `sec:` / `security review` / `rà soát bảo mật` | `owasp` (chỉ thêm `authentication` / `authorization` khi phạm vi chạm tới chúng) |
-| `fix: <TICKET-ID> <mô tả>` / `bug:` / `sửa lỗi:` | `quick-fix` (sửa lỗi nhỏ không cần tạo task; dừng và đề xuất `task:break` / `code:` nếu lỗi không nhỏ) |
+| `fix: <TICKET-ID hoặc file BUG> [mô tả]` / `fix: <mô tả lỗi + ảnh màn hình> mong muốn: <kết quả>` / `bug:` / `sửa lỗi:` | `quick-fix` (sửa lỗi không cần task, SRS hay prototype; cần nơi xảy ra, hiện tượng và kết quả mong muốn; dừng và hỏi nếu lỗi không nhỏ hoặc thực chất là tính năng mới) |
 | `code: TASK-<code>-<NN>` / `implement: TASK-<code>-<NN>` / `implement TASK-<code>-<NN>` / `triển khai TASK-...` | `code-generation` (đọc task trước; dừng lại và báo dòng Block nếu task có) |
 
 ## Đề xuất

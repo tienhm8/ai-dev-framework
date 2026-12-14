@@ -2,7 +2,8 @@
 
 | Field | Value |
 |---|---|
-| SRS source | `docs/outputs/raws/<file>_raw.md` (SRS: `<.xlsx file name>`) |
+| Mode | SRS + prototype / SRS only / Prototype only |
+| SRS source | `docs/outputs/raws/<file>_raw.md` (SRS: `<.xlsx file name>`), or "Không (chỉ prototype)" |
 | Screen type | List / Form / Approval / Detail / Other |
 | Prototype | `docs/inputs/<file>.html#<screen code>` or "Không" |
 | Additional reading | Prototype greps, ref `DS-xx`, target raws read (and which Dòng), 9.2, context |
@@ -13,7 +14,7 @@
 
 #### TASK-<code>-01
 - **Type:** Backend / Frontend / Fullstack
-- **Source:** `B1` · `<file> · Dòng N`; `<target file> · Dòng N`
+- **Source:** `B1` · `<file> · Dòng N`; `<target file> · Dòng N`  <!-- Prototype only: `def('<code>')` · `<file>.html · L<n>` -->
 - **Description:**
 - **Business rules:**
   - <rule> (`<code>` · Dòng N)
