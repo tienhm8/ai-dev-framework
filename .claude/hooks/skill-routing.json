@@ -65,7 +65,7 @@
       "pattern": "(?:{HEAD}|{LINE}|{SEP})task\\s*:\\s*break\\b",
       "segment": true,
       "skills": ["task-break"],
-      "notes": ["The argument is a path or just the file name of a scr_*_raw.md (look in docs/outputs/raws/), after `task:break ` or `task:break:`; if missing, wrong, or matching several files, ask the user; do not guess."]
+      "notes": ["The argument is a path or just the file name of a scr_*_raw.md (look in docs/outputs/raws/), after `task:break ` or `task:break:`; in a project with a prototype and no SRS, it is a prototype screen code (`def('<code>'`). If missing, wrong, or matching several files, ask the user; do not guess."]
     },
     {
       "id": "pr:update",
@@ -113,7 +113,7 @@
       "pattern": "(?:{HEAD}|{LINE}|{SEP})(?:fix|bug|bugfix|sửa\\s+lỗi)\\s*:",
       "segment": true,
       "skills": ["quick-fix"],
-      "notes": ["Small-bug lane without a task file: check the quick-fix gate first; if the fix is not small, stop and propose task:break / code:. Load only the layer skill (`be` or `fe`) the fix touches."]
+      "notes": ["Bug lane without a task file, SRS, or prototype: the input is a BUG file / ticket, or a description (screenshot or screen) plus the expected result; a ticket ID is optional, never invented. Check the quick-fix gate first; if the fix is not small or is really a new feature, stop and ask. Load only the layer skill (`be` or `fe`) the fix touches."]
     },
     {
       "id": "gitflow",

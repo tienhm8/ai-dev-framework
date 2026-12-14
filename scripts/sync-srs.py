@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Sync a project's SRS workbook into raw Markdown files.
 
-Reads ``<project>/docs/inputs``:
-- exactly one ``.xlsx`` SRS (required): every sheet becomes one ``.md`` file in
+Reads ``<project>/docs/inputs``. A new feature needs an SRS, a prototype, or
+both, so at least one of the two must be present:
+- at most one ``.xlsx`` SRS: every sheet becomes one ``.md`` file in
   ``docs/outputs/raws/``, named by the convention in the SRS input guide;
 - images embedded in a screen sheet are saved to
   ``docs/outputs/raws/assets/<screen code>/`` and referenced from the ``.md``
   in the row where each image is anchored;
-- at most one ``.html`` prototype (optional): read in full and reported. No
-  per-screen output is generated.
+- at most one ``.html`` prototype: read in full and reported. No per-screen
+  output is generated; with no SRS, ``task:break`` reads the prototype directly.
 
 Each cell is written as ``- [Tên cột] giá trị``. In a header row, a plain cell
 takes the nearest blue header to its left. In a data row, it takes the blue
@@ -270,24 +271,7 @@ def build_srs_outputs(srs: Path) -> tuple[dict[str, str], dict[str, bytes], list
     return outputs, assets, warnings
 
 
-def sync(project_dir: Path) -> int:
-    inputs = project_dir / INPUTS_DIR
-    if not inputs.is_dir():
-        raise SyncError(f"Không tìm thấy thư mục đầu vào: {inputs}")
-
-    srs_files = discover(inputs, ".xlsx")
-    if not srs_files:
-        raise SyncError(f"Thiếu file SRS (.xlsx) bắt buộc trong {inputs}")
-    if len(srs_files) > 1:
-        names = ", ".join(path.name for path in srs_files)
-        raise SyncError(f"Có nhiều file SRS trong {inputs}: {names}. Chỉ giữ một file.")
-    srs = srs_files[0]
-
-    html_files = discover(inputs, ".html")
-    if len(html_files) > 1:
-        names = ", ".join(path.name for path in html_files)
-        raise SyncError(f"Có nhiều file prototype trong {inputs}: {names}. Chỉ giữ một file.")
-
+def sync_srs(project_dir: Path, srs: Path) -> None:
     try:
         outputs, assets, warnings = build_srs_outputs(srs)
     except (OSError, ValueError, KeyError, zipfile.BadZipFile, InvalidFileException) as exc:
@@ -311,6 +295,30 @@ def sync(project_dir: Path) -> int:
         print(f"[ẢNH] {len(assets)} ảnh -> {raws / ASSETS_DIR}")
     for warning in warnings:
         print(f"warning: {warning}", file=sys.stderr)
+
+
+def sync(project_dir: Path) -> int:
+    inputs = project_dir / INPUTS_DIR
+    if not inputs.is_dir():
+        raise SyncError(f"Không tìm thấy thư mục đầu vào: {inputs}")
+
+    srs_files = discover(inputs, ".xlsx")
+    if len(srs_files) > 1:
+        names = ", ".join(path.name for path in srs_files)
+        raise SyncError(f"Có nhiều file SRS trong {inputs}: {names}. Chỉ giữ một file.")
+
+    html_files = discover(inputs, ".html")
+    if len(html_files) > 1:
+        names = ", ".join(path.name for path in html_files)
+        raise SyncError(f"Có nhiều file prototype trong {inputs}: {names}. Chỉ giữ một file.")
+
+    if not srs_files and not html_files:
+        raise SyncError(f"Thiếu đầu vào trong {inputs}: cần SRS (.xlsx), prototype (.html), hoặc cả hai")
+
+    if srs_files:
+        sync_srs(project_dir, srs_files[0])
+    else:
+        print("[SRS] không có file .xlsx trong docs/inputs: chỉ có prototype, task:break đọc prototype trực tiếp")
 
     if html_files:
         prototype = html_files[0]

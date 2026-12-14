@@ -24,8 +24,8 @@ ai-dev-framework/                       ◄ Repo gốc của framework (dùng ch
 │       ├── authentication/ authorization/ owasp/   ◄ Bảo mật, chỉ load khi cần
 │       ├── code-review/ pr-review/     ◄ Review diff / review PR (kèm template)
 │       ├── testing/ code-generation/
-│       ├── quick-fix/                  ◄ Sửa lỗi nhỏ (`fix:`) không cần task: cổng điều kiện, test tái hiện, bàn giao thay task
-│       ├── task-break/                 ◄ Chia SRS raw ➜ task Backend/Frontend/Fullstack theo 4 bước: trích SRS theo heading, đối chiếu prototype (hành động N/L/G/X/K), task kèm tiêu chí nghiệm thu, truy vết (kèm template)
+│       ├── quick-fix/                  ◄ Sửa lỗi (`fix:`) từ file BUG/ticket hoặc mô tả lỗi (ảnh, màn hình) + kết quả mong muốn; không cần task, SRS hay prototype
+│       ├── task-break/                 ◄ Chia SRS raw và/hoặc prototype ➜ task Backend/Frontend/Fullstack theo 4 bước: trích SRS theo heading (hoặc màn prototype khi không có SRS), đối chiếu prototype (hành động N/L/G/X/K), task kèm tiêu chí nghiệm thu, truy vết (kèm template)
 │       ├── project-context/            ◄ Điền tech/modules/integrations từ repo và SRS (kèm script phân tích)
 │       ├── pr-update/                  ◄ Cập nhật mô tả PR của mình và xử lý comment review (kèm template)
 │       └── commit/                     ◄ Commit theo Angular + Gitflow, message bằng tiếng Việt
@@ -77,14 +77,22 @@ python3 scripts/init-project.py --name "Tài chính - Kế toán" --slug fin-acc
 
 # 2. Clone repo code theo vai trò bạn tham gia vào projects/fin-acc/ (xem mục init-project.py)
 
-# 3. Đặt SRS (.xlsx) và prototype.html vào projects/fin-acc/docs/inputs/
+# 3. Tính năng mới: đặt SRS (.xlsx), prototype (.html) hoặc cả hai vào projects/fin-acc/docs/inputs/
+#    Sửa lỗi: không cần bước 3–4, dùng `fix:` với file BUG/ticket hoặc mô tả lỗi + kết quả mong muốn
 
-# 4. Phân tích SRS
+# 4. Phân tích SRS (chỉ có prototype: script chỉ kiểm tra file, task:break đọc prototype trực tiếp)
 python3 scripts/sync-srs.py projects/fin-acc
 
 # 5. Về sau, khi framework có skill/rule mới
 python3 scripts/sync-framework.py projects/fin-acc --apply
 ```
+
+### Đầu vào theo loại việc
+
+| Loại việc | Đầu vào bắt buộc | Lệnh |
+|---|---|---|
+| Tính năng mới | SRS (`.xlsx`), prototype (`.html`) hoặc cả hai trong `docs/inputs/` | `task:break <scr_*_raw.md>` (hoặc `task:break <mã màn>` khi chỉ có prototype) ➜ `code: TASK-...` |
+| Sửa lỗi | File BUG / ticket, **hoặc** mô tả lỗi (ảnh chụp, tên màn hình, hiện tượng) + kết quả mong muốn; mã ticket không bắt buộc | `fix: ...` (không cần task); lỗi không nhỏ hoặc thực chất là tính năng mới thì AI dừng và hỏi |
 
 ### init-project.py
 

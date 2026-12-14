@@ -73,7 +73,7 @@ def init_project(name: str, slug: str):
         copied, _, _ = load_sync_framework().sync(project, apply=True)
         print(f"[SYNC] {len(copied)} file -> {project / '.claude'}")
 
-        print(f"\n[SUCCESS] Đặt SRS (.xlsx) và prototype.html vào {project / 'docs/inputs'}, "
+        print(f"\n[SUCCESS] Tính năng mới: đặt SRS (.xlsx), prototype (.html) hoặc cả hai vào {project / 'docs/inputs'}, "
               f"rồi chạy: python3 scripts/sync-srs.py projects/{slug}")
         print(f"[NEXT] Clone repo BE/FE (nếu có) vào {project} rồi khai báo trong project.yaml và CLAUDE.md")
     except Exception:
