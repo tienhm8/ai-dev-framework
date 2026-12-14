@@ -24,6 +24,7 @@ ai-dev-framework/                       ◄ Repo gốc của framework (dùng ch
 │       ├── authentication/ authorization/ owasp/   ◄ Bảo mật, chỉ load khi cần
 │       ├── code-review/ pr-review/     ◄ Review diff / review PR (kèm template)
 │       ├── testing/ code-generation/
+│       ├── quick-fix/                  ◄ Sửa lỗi nhỏ (`fix:`) không cần task: cổng điều kiện, test tái hiện, bàn giao thay task
 │       ├── task-break/                 ◄ Chia SRS raw ➜ task Backend/Frontend/Fullstack theo 4 bước: trích SRS theo heading, đối chiếu prototype (hành động N/L/G/X/K), task kèm tiêu chí nghiệm thu, truy vết (kèm template)
 │       ├── project-context/            ◄ Điền tech/modules/integrations từ repo và SRS (kèm script phân tích)
 │       ├── pr-update/                  ◄ Cập nhật mô tả PR của mình và xử lý comment review (kèm template)

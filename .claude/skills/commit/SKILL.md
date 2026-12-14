@@ -8,7 +8,7 @@ description: Create a branch and a git commit under the framework rules (Gitflow
 Triggered by a prompt `commit`, `tạo commit`, `tạo branch` / `tạo nhánh` (or a request to commit). Apply every hard limit in [git-workflow.md](../../rules/git-workflow.md) and [validation-evidence.md](../../rules/validation-evidence.md).
 
 ## Create a branch
-- One Task = one branch. Name it `<type>/<TASK-ID>-<short-description>`, type ∈ `feature`, `fix`, `refactor`, `docs`, `chore`. Example: `fix/PRJ-12-login-timeout`. If the `TASK-ID` is missing, ask the user; do not guess.
+- One Task = one branch. Name it `<type>/<TASK-ID>-<short-description>`, type ∈ `feature`, `fix`, `refactor`, `docs`, `chore`. Example: `fix/PRJ-12-login-timeout`. A small bug fixed through `quick-fix` uses its ticket ID as the `TASK-ID` (`fix/BUG-123-<description>`). If the `TASK-ID` is missing, ask the user; do not guess.
 - Branch from `develop` (`git switch -c <branch> develop`). Exception: a `fix` for a bug in an open `release/*` branches from that `release/*`. If there is no local `develop`, ask; do not pick another branch.
 - If there are uncommitted changes, say that they will move to the new branch before switching.
 - Release, hotfix, `--no-ff` merge, tag: open [references/gitflow.md](references/gitflow.md) only when the user asks. AI does not merge or tag.
@@ -16,7 +16,7 @@ Triggered by a prompt `commit`, `tạo commit`, `tạo branch` / `tạo nhánh` 
 ## Commit
 1. Run `git status`, `git diff`, `git branch --show-current`, `git log -5 --oneline` to see the scope and the style.
 2. Check the branch: it must be `<type>/<TASK-ID>-<description>`. On `master`/`develop`/`release/*`, **stop** and propose a correctly named branch; do not commit directly.
-3. Find the `TASK-ID` (from the branch name or `docs/outputs/tasks/`; ask the user if missing).
+3. Find the `TASK-ID` (from the branch name or `docs/outputs/tasks/`; for a `quick-fix` it is the ticket ID; ask the user if missing).
 4. Stage only files in the Task's scope (`git add <file>`, not `git add -A`). Refuse `.env*`, secrets, production data, and out-of-scope files. Changes to rules/skills/workflow/CI are a separate Task and PR.
 5. Run the project's checks (lint/test/build) in read-only form; record the command and the result. No `--no-verify`.
 6. Write the message in **Vietnamese** (the subject and the body; the `type`, `scope`, and `TASK-ID` stay as written):

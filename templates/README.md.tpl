@@ -21,6 +21,7 @@ Hook `UserPromptSubmit` đọc `.claude/hooks/skill-routing.json` bắt buộc C
 | `test:` | `testing` |
 | `migration:` / `migrate:` | `db-migration` + skill của database engine |
 | `security:` / `sec:` / `security review` / `rà soát bảo mật` | `owasp` (chỉ thêm `authentication` / `authorization` khi phạm vi chạm tới chúng) |
+| `fix: <TICKET-ID> <mô tả>` / `bug:` / `sửa lỗi:` | `quick-fix` (sửa lỗi nhỏ không cần tạo task; dừng và đề xuất `task:break` / `code:` nếu lỗi không nhỏ) |
 | `code: TASK-<code>-<NN>` / `implement: TASK-<code>-<NN>` / `implement TASK-<code>-<NN>` / `triển khai TASK-...` | `code-generation` (đọc task trước; dừng lại và báo dòng Block nếu task có) |
 
 ## Đề xuất
