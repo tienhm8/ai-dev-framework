@@ -3,7 +3,7 @@
 One file per backend service, written by every API security review of that service: `docs/outputs/security/security-<service>.md`. `<service>` is the service name used in the project's API inventory when it has one, otherwise the `be_repo` name in `project.yaml`. The first review creates the file; a later review updates the same file (rows, status, history) and does not create a new one.
 
 - Write the text in the team's language (Vietnamese by default); keep identifiers, paths, and standard IDs as they are. Redact evidence: no tokens, passwords, keys, personal data, or internal hostnames.
-- **Public or private.** Public: no authentication guard reaches the route (no `@Authorization()` on the route or controller, a commented-out one, or a guard that lets anonymous requests through). Private: behind a guard; the Guard / Role column copies the decorator and the roles or permission it declares.
+- **Public or private.** Public: no authentication guard reaches the route (none on the route or controller, a disabled one, or a guard that lets anonymous requests through). Private: behind a guard; the Guard / Role column copies the guard or decorator and the roles or permission it declares.
 - **Every route in scope has a row**, including "Không phát hiện", so the file shows what was covered. Routes outside the scope of this review go to section 5.
 - **Thành phần FE**: one line per caller, `<repo>` · `<file>:<line>` (service function) · `<page path>` (đăng nhập / ẩn danh) · `<component or form file>`. Separate several callers with `<br>`. Another service as caller: `<repo>` · `<file>:<line>` (service). Nothing found: "Không tìm thấy (grep `<segment>`)" ([callers of a route](../references/api-consumers.md)).
 - **Mức độ**: the shared scale (Critical, High, Medium, Low, Info) in [severity and report](../../code-review/references/severity-and-report.md), the highest finding on the route; `—` when nothing was found.
@@ -19,7 +19,7 @@ One file per backend service, written by every API security review of that servi
 |---|---|
 | Repo BE | `<repo>` · nhánh `<branch>` · `<sha>` |
 | Repo FE đã đối chiếu | `<repo>` · nhánh `<branch>` · `<sha>` (một dòng cho mỗi repo) |
-| Nguồn danh sách route | `<API inventory file>`, hoặc grep controller (`@Controller`, `@Get`, `@Post`...) |
+| Nguồn danh sách route | `<API inventory file>`, hoặc tìm trong khai báo route của repo (kèm lệnh đã chạy) |
 | Chuẩn áp dụng | OWASP Top 10:2025 · API Security Top 10:2023 · ASVS 5.0.0 (mức L2 nếu dự án không đặt mức khác) |
 | Lần rà soát gần nhất | <yyyy-mm-dd> |
 
@@ -43,7 +43,7 @@ Rủi ro chính (Critical và High trước, mỗi dòng một ý):
 
 | # | Method | Path | Guard / Role | Handler | Thành phần FE | Mức độ | Vấn đề bảo mật | Giải pháp đề xuất | Mã | Trạng thái |
 |---:|---|---|---|---|---|---|---|---|---|---|
-| 1 | `<METHOD>` | `<path>` | `@Authorization()` · `<role>` | `<handler>` · `<file>:<line>` | `<repo>` · `<file>:<line>` · `<page>` · `<form>` | — | Không phát hiện | — | — | Đã xác minh |
+| 1 | `<METHOD>` | `<path>` | `<guard>` · `<role>` | `<handler>` · `<file>:<line>` | `<repo>` · `<file>:<line>` · `<page>` · `<form>` | — | Không phát hiện | — | — | Đã xác minh |
 
 ## 3. Chi tiết phát hiện
 

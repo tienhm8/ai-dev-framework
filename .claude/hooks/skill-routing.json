@@ -179,7 +179,7 @@
       },
       {
         "id": "authentication",
-        "pattern": "(?<![\\w-])(?:đăng\\s+nhập|login|jwt|keycloak|sso|refresh\\s+token|access\\s+token|phiên\\s+đăng\\s+nhập|session\\s+(?:timeout|hết\\s+hạn|expir\\w*)|mtls|mutual\\s+tls|service[\\s-]to[\\s-]service|giữa\\s+các\\s+(?:service|dịch\\s+vụ)|gw[\\s-]?api[\\s-]?key|x-gw-api-key|gwguard|internal\\s+(?:api|endpoint)|api\\s+nội\\s+bộ)(?![\\w-])",
+        "pattern": "(?<![\\w-])(?:đăng\\s+nhập|login|jwt|keycloak|sso|refresh\\s+token|access\\s+token|phiên\\s+đăng\\s+nhập|session\\s+(?:timeout|hết\\s+hạn|expir\\w*)|mtls|mutual\\s+tls|service[\\s-]to[\\s-]service|giữa\\s+các\\s+(?:service|dịch\\s+vụ)|internal\\s+(?:api|endpoint)|api\\s+nội\\s+bộ)(?![\\w-])",
         "skills": ["authentication"],
         "note": "Only when changing the login/token/session mechanism or how services authenticate each other (internal key, mTLS, TLS between services), not when merely calling an API that already has a guard."
       },
@@ -191,7 +191,7 @@
       },
       {
         "id": "owasp",
-        "pattern": "(?<![\\w-])(?:upload|tải\\s+lên|import\\s+(?:excel|csv|file)|dangerouslysetinnerhtml|redirect|cors|swagger|dockerfile|(?:nâng|upgrade|bump|thêm)\\s+(?:version|phiên\\s+bản|dependency|thư\\s+viện|package)|nâng\\s+\\S+\\s+lên\\s+v?\\d|pii|mã\\s+hóa\\s+(?:dữ\\s+liệu|mật\\s+khẩu)|(?:băm|hash)\\s+(?:mật\\s+khẩu|password)|rate[\\s-]?limit\\w*|throttl\\w*|brute[\\s-]?force|ssrf|idor|bola|bopla|bfla|mass\\s+assignment|xss|csrf|helmet|gitlab-ci(?:\\.yml)?|\\.npmrc|owasp|asvs|devsecops|sast|dast|sca|sbom|secret[\\s-]scan\\w*|container[\\s-]scan\\w*|image[\\s-]scan\\w*|iac[\\s-]scan\\w*|pentest\\w*|penetration\\s+test\\w*|audit\\s+trail|correlation[\\s-]?id|centralized\\s+logging|log\\s+tập\\s+trung|incident\\s+response)(?![\\w-])",
+        "pattern": "(?<![\\w-])(?:upload|tải\\s+lên|import\\s+(?:excel|csv|file)|dangerouslysetinnerhtml|redirect|cors|swagger|dockerfile|(?:nâng|upgrade|bump|thêm)\\s+(?:version|phiên\\s+bản|dependency|thư\\s+viện|package)|nâng\\s+\\S+\\s+lên\\s+v?\\d|pii|mã\\s+hóa\\s+(?:dữ\\s+liệu|mật\\s+khẩu)|(?:băm|hash)\\s+(?:mật\\s+khẩu|password)|rate[\\s-]?limit\\w*|throttl\\w*|brute[\\s-]?force|ssrf|idor|bola|bopla|bfla|mass\\s+assignment|xss|csrf|helmet|gitlab-ci(?:\\.yml)?|github\\s+actions?|\\.npmrc|owasp|asvs|devsecops|sast|dast|sca|sbom|secret[\\s-]scan\\w*|container[\\s-]scan\\w*|image[\\s-]scan\\w*|iac[\\s-]scan\\w*|pentest\\w*|penetration\\s+test\\w*|audit\\s+trail|correlation[\\s-]?id|centralized\\s+logging|log\\s+tập\\s+trung|incident\\s+response)(?![\\w-])",
         "skills": ["owasp"],
         "note": "Only for the cases in the security table of .claude/rules/skill-routing.md; routine CRUD or DTO validation does not need `owasp`."
       }

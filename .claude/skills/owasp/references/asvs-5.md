@@ -21,21 +21,21 @@ ASVS is the verifiable standard: a finding states which requirement is not met, 
 | V2 Validation and Business Logic | 2.1 documentation · 2.2 input validation · 2.3 business logic security · 2.4 anti-automation | DTOs, workflow steps, business limits, abuse of flows |
 | V3 Web Frontend Security | 3.1 documentation · 3.2 unintended content interpretation · 3.3 cookie setup · 3.4 browser security headers · 3.5 browser origin separation · 3.6 external resource integrity · 3.7 other | Frontend, headers, CORS, CSRF, cookies, redirects |
 | V4 API and Web Service | 4.1 generic · 4.2 HTTP message structure · 4.3 GraphQL · 4.4 WebSocket | REST responses, socket connections |
-| V5 File Handling | 5.1 documentation · 5.2 upload and content · 5.3 storage · 5.4 download | Multer, MinIO, imports, downloads |
-| V6 Authentication | 6.1 documentation · 6.2 passwords · 6.3 general · 6.4 factor lifecycle and recovery · 6.5 MFA · 6.6 out-of-band · 6.7 cryptographic · 6.8 identity provider | Login, local passwords, OTP, Keycloak |
+| V5 File Handling | 5.1 documentation · 5.2 upload and content · 5.3 storage · 5.4 download | Uploads, object storage, imports, downloads |
+| V6 Authentication | 6.1 documentation · 6.2 passwords · 6.3 general · 6.4 factor lifecycle and recovery · 6.5 MFA · 6.6 out-of-band · 6.7 cryptographic · 6.8 identity provider | Login, local passwords, OTP, identity provider |
 | V7 Session Management | 7.1 documentation · 7.2 fundamentals · 7.3 timeout · 7.4 termination · 7.5 abuse defenses · 7.6 federated re-authentication | Session lifetime, logout, revocation |
-| V8 Authorization | 8.1 documentation · 8.2 general design · 8.3 operation level · 8.4 other | Roles, records, fields, partitions |
+| V8 Authorization | 8.1 documentation · 8.2 general design · 8.3 operation level · 8.4 other | Roles, records, fields, tenants |
 | V9 Self-contained Tokens | 9.1 source and integrity · 9.2 content | JWT verification |
 | V10 OAuth and OIDC | 10.1 generic · 10.2 client · 10.3 resource server · 10.4 authorization server · 10.5 OIDC client · 10.6 OpenID provider · 10.7 consent | Frontend OIDC client, backend as resource server |
 | V11 Cryptography | 11.1 inventory · 11.2 implementation · 11.3 encryption · 11.4 hashing · 11.5 random values · 11.6 public key · 11.7 in-use data | Password hashing, random codes, encryption |
-| V12 Secure Communication | 12.1 TLS · 12.2 external HTTPS · 12.3 service to service | TLS to clients, Redis, databases, other services |
-| V13 Configuration | 13.1 documentation · 13.2 backend communication · 13.3 secret management · 13.4 unintended information leakage | Env config, secrets, Swagger, debug |
+| V12 Secure Communication | 12.1 TLS · 12.2 external HTTPS · 12.3 service to service | TLS to clients, caches, databases, other services |
+| V13 Configuration | 13.1 documentation · 13.2 backend communication · 13.3 secret management · 13.4 unintended information leakage | Env config, secrets, API docs, debug |
 | V14 Data Protection | 14.1 documentation · 14.2 general · 14.3 client-side | Personal data, data in URLs, browser storage |
 | V15 Secure Coding and Architecture | 15.1 documentation · 15.2 architecture and dependencies · 15.3 defensive coding · 15.4 safe concurrency | Dependencies, mass assignment, prototype pollution, race conditions |
-| V16 Security Logging and Error Handling | 16.1 documentation · 16.2 general logging · 16.3 security events · 16.4 log protection · 16.5 error handling | Audit, Observer logs, error filters |
+| V16 Security Logging and Error Handling | 16.1 documentation · 16.2 general logging · 16.3 security events · 16.4 log protection · 16.5 error handling | Audit trail, application logs, error handlers |
 | V17 WebRTC | | Only if the scope uses WebRTC |
 
-## Requirements used most in this stack
+## Requirements used most in web projects
 
 Summaries, not the full text; read the requirement before citing it.
 
