@@ -27,7 +27,8 @@
 
 ## Security & data
 - [ ] Input is validated at the trust boundary.
-- [ ] Authentication and authorization are checked in the right place.
+- [ ] Authentication and authorization are checked in the right place: function, record, and field level (API5 / API1 / API3).
+- [ ] Server-side limits exist where the change needs them: page size, body/upload size, rate limit on sensitive flows (API4 / API6).
 - [ ] No secrets, PII, or sensitive information exposed.
 - [ ] No obvious injection or unsafe deserialization.
 - [ ] Logging does not record sensitive data.

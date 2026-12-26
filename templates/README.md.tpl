@@ -20,7 +20,7 @@ Hook `UserPromptSubmit` đọc `.claude/hooks/skill-routing.json` bắt buộc C
 | `context:` / `điền tech.md` / `cập nhật modules.md` / `cập nhật integrations.md` | `project-context` (chỉ ghi ba file context; repo chỉ đọc) |
 | `test:` | `testing` |
 | `migration:` / `migrate:` | `db-migration` + skill của database engine |
-| `security:` / `sec:` / `security review` / `rà soát bảo mật` | `owasp` (chỉ thêm `authentication` / `authorization` khi phạm vi chạm tới chúng) |
+| `security:` / `sec:` / `owasp:` / `security review` / `security audit` / `rà soát bảo mật` / `kiểm tra bảo mật` / `đánh giá bảo mật` | `owasp` (phân loại theo OWASP Top 10:2025 + API Security Top 10:2023, đối chiếu ASVS 5.0.0, mặc định mức L2, hướng sửa theo Cheat Sheet Series; SAMM và CI/CD Top 10 chỉ là đề xuất. Chỉ thêm `authentication` / `authorization` khi phạm vi chạm tới chúng) |
 | `fix: <TICKET-ID hoặc file BUG> [mô tả]` / `fix: <mô tả lỗi + ảnh màn hình> mong muốn: <kết quả>` / `bug:` / `sửa lỗi:` | `quick-fix` (sửa lỗi không cần task, SRS hay prototype; cần nơi xảy ra, hiện tượng và kết quả mong muốn; dừng và hỏi nếu lỗi không nhỏ hoặc thực chất là tính năng mới) |
 | `code: TASK-<code>-<NN>` / `implement: TASK-<code>-<NN>` / `implement TASK-<code>-<NN>` / `triển khai TASK-...` | `code-generation` (đọc task trước; dừng lại và báo dòng Block nếu task có) |
 

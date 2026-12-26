@@ -21,7 +21,7 @@ ai-dev-framework/                       ◄ Repo gốc của framework (dùng ch
 │       ├── be/  fe/                    ◄ Base BE (NestJS) / FE (Umi Max), kèm references/
 │       ├── db-design/ db-migration/    ◄ Thiết kế & migration database
 │       ├── postgresql/ mongodb/ redis/ ◄ Skill theo database engine của dự án
-│       ├── authentication/ authorization/ owasp/   ◄ Bảo mật, chỉ load khi cần
+│       ├── authentication/ authorization/ owasp/   ◄ Bảo mật, chỉ load khi cần: Top 10:2025, API Top 10:2023, ASVS 5.0.0, dữ liệu nhạy cảm, tài chính, service-to-service, leo thang quyền (kèm template báo cáo)
 │       ├── code-review/ pr-review/     ◄ Review diff / review PR (kèm template)
 │       ├── testing/ code-generation/
 │       ├── quick-fix/                  ◄ Sửa lỗi (`fix:`) từ file BUG/ticket hoặc mô tả lỗi (ảnh, màn hình) + kết quả mong muốn; không cần task, SRS hay prototype
@@ -59,6 +59,8 @@ ai-dev-framework/                       ◄ Repo gốc của framework (dùng ch
             │   │   └── scr_3.6_hoc_phi_nien_che_raw.md
             │   ├── tasks/              ◄ Output của lệnh "task:break"
             │   │   └── scr_3.6_tasks.md
+            │   ├── security/           ◄ Báo cáo rà soát bảo mật theo service (skill owasp, tạo khi rà soát)
+            │   │   └── security-<service>.md
             │   └── context/            ◄ Tài liệu kỹ thuật cốt lõi (thay cho thư mục qa)
             │       ├── tech.md
             │       ├── modules.md
