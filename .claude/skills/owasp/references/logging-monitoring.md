@@ -43,12 +43,12 @@ A short runbook per system: who is on call; how to revoke sessions at the identi
 
 ## This stack
 
-Observed at `aisoft-backend` `12e39182`; re-verify before relying on it:
+Where the mechanisms live in a repo built on `aisoft-backend`, and what to verify there:
 
 - New code logs through `@aisoft/backend-observer`, with OpenTelemetry for trace context. A derived repo may use another logger (`nestjs-pino`, Sentry): use the repo's own mechanism; do not add a second logger. Check with `grep -E '"(@aisoft/backend-observer|nestjs-pino|@sentry/node|@opentelemetry/sdk-node)"' <be repo>/package.json`.
-- `x-request-id` is read only by `base-logger.service.ts`, whose module registration is commented out, so correlation relies on the trace ID. Whether an ID reaches internal HTTP, TCP, and queue calls is to verify per repo.
-- `AuditLogInterceptor` masks credential keys (`maskSensitive` in `src/modules/audit-log/common/mask-sensitive.ts`: password, token, secret, authorization) and accepts extra keys through `@UseAuditLog`. Personal data is not in the default list, so name those fields when a new audited route carries them. Audit jobs are removed after three failed attempts (A09 row of the [OWASP map](owasp-in-this-stack.md)).
-- `SsoService.verify` writes the error object with `console.error` when a token fails, outside the project logger (16.2.5).
+- Correlation: find which ID the active logger writes (the trace ID, or `x-request-id`), and verify that it reaches internal HTTP, TCP, and queue calls.
+- `AuditLogInterceptor` masks credential keys (`maskSensitive` in `src/modules/audit-log/common/mask-sensitive.ts`: password, token, secret, authorization) and accepts extra keys through `@UseAuditLog`. Name the personal data fields there when a new audited route carries them. Verify what happens to an audit job after its last retry (A09 row of the [OWASP map](owasp-in-this-stack.md)).
+- Token verification failures go through the project logger, without the token or the raw error object (16.2.5).
 
 ## Tests
 

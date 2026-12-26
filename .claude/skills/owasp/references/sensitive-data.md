@@ -88,7 +88,7 @@ Decide in this order, per endpoint. Record the decision in the matrix (section 6
 8. **Encryption at rest for level 3** (proposal, needs a migration and the `db-migration` skill): field-level encryption with a key from secrets management, plus an HMAC blind index for exact-match search. Report it as advisory unless the finding asks for it.
 9. **Audit** each full view and each export: who, whose record, which field, when, from where. Never the value itself.
 
-In the base (`aisoft-backend` `12e39182`), `maskSensitive` covers credential keys in the audit log only; there is no helper that masks personal data in responses. Check the repo before adding one.
+Before adding a masking helper, look for an existing one (`grep -rn -i "mask" <be repo>/src`), and read which fields it covers and which outputs use it.
 
 ## 6. Per service
 

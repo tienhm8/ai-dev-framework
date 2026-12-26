@@ -15,13 +15,13 @@ Then answer, from the guard code:
 | Question | Why it matters |
 |---|---|
 | Does the chain contain a role or permission guard at all? | Without one, every signed-in user passes every private route. |
-| What happens when a route declares no role? | Allow, deny, or a default role list. In `aisoft-backend`, `SystemRoleGuard` returns `true`. |
+| What happens when a route declares no role? | Allow, deny, or a default role list. If it allows, every route that forgot the declaration is open to any signed-in user. |
 | What happens when a route declares no permission? | A permission guard that passes in that case decides nothing on the routes that forgot it. |
-| Does a handler decorator replace the class decorator or add to it? | In `SystemRoleGuard` the handler's list replaces the class's. |
+| Does a handler decorator replace the class decorator or add to it? | With `getAllAndOverride` the handler's list replaces the class's; with `getAllAndMerge` they are combined. |
 | Is the decorator read by a guard that is still active? | When its guard is commented out of the chain, a role decorator does nothing. |
 | Which decorator opens a route to every signed-in user? | Each use needs a reason (section 2). |
 
-Factories (`BaseControllerFactory`): with `authorize: true` a generated route with no roles falls back to `ADMIN`; with `authorize: false` the generated routes, including `PUT`, `DELETE`, import, and export, get **no guard**. A missing create or update DTO falls back to the entity class, so the body may set any validated entity field (API3).
+Factories (`BaseControllerFactory`): read the factory and list every route it generates for the controller, including `PUT`, `DELETE`, import, and export. For each one, answer which guard and which roles apply for the options passed (`authorize`, roles) and for the options left out, and which class validates the body when no create or update DTO is given: the entity class is not an allowlist (API3).
 
 ## 2. Vertical escalation (function level)
 
@@ -40,7 +40,7 @@ A caller with the right role reaches another person's record.
 2. The service scopes the query by the identity in the token (`ReqPayload("sub")`, `ReqUser`), not by the value sent. Acceptable forms:
    - the route takes no identifier and uses the token (`/my`, `/me`);
    - the route takes an `:id` and the query adds the owner from the token, returning not found otherwise;
-   - a client `condition` is merged with the server's identity filter, and the identity fields in it are overwritten, not trusted. Validating the shape of `condition` (`RequestConditionPipe`) does not do this.
+   - a client `condition` is merged with the server's identity filter, and the identity fields in it are overwritten, not trusted. Validating only the shape of `condition` in a pipe does not do this.
 3. A route that takes a user ID or user code and is open to end users is a finding unless it compares the value with the token.
 4. Staff: a route that returns records limits them to the caller's unit or partition (`DataPartitionGuard` plus the scope in the query), or requires a permission that grants all units.
 5. `population` and `select` from the client can pull a related record or a field the route was not meant to return; restrict them to an allowlist.
@@ -55,7 +55,7 @@ Some projects let a delegate (parent, guardian, assistant) act for a subject, or
 - the guard keeps the real caller next to the effective identity (for example `payload.actingAs = { kind, actorId }`), so masking, audit, and business rules can tell them apart;
 - the audit trail records both identities, and approval or payment steps that need the person themselves refuse a delegated session.
 
-The base has no such guard; a derived repo may. Find them with `grep -rn "payload.sub *=" <be repo>/src/common/guard`.
+Find such guards with `grep -rn "payload.sub *=" <be repo>/src/common/guard`.
 
 ## 5. Tests
 

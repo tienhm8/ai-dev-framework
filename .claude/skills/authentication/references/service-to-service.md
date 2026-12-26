@@ -17,20 +17,22 @@ Open when a change touches an internal endpoint (`@InternalController`, `GwGuard
 
 ## This stack
 
-Observed at `aisoft-backend` `12e39182`; a derived repo may carry an older copy, so read its own files before reporting:
+Where each control lives in a repo built on `aisoft-backend`, and what to answer from its code. Repos differ, so read the repo under review:
 
-- `GwGuard` (`src/common/guard/gw.guard.ts`) protects `@InternalController` routes. On HTTP it rejects when `server.gwApiKey` (`SERVER_GW_API_KEY`) is not configured, then compares it with the `x-gw-api-key` header using `!==` (not constant time). One key is accepted from every caller.
-- gRPC contexts pass `GwGuard` without a check. TCP is checked only when `MICROSERVICE_TCP_AUTH=1` (default `0`).
-- `InternalHttpService` sends `internal.http.<client>.apiKey`, or falls back to the service's own `server.gwApiKey`, so without a per-client key the same key is both accepted and sent across services.
-- `SQL_SSL_REJECT_UNAUTHORIZED` and `REDIS_TLS_REJECT_UNAUTHORIZED` default to `0`: turning TLS on without setting them leaves the certificate unverified.
-- `@InternalAuthController` puts a route under `internal/` behind a user token (`Authorization()`), not behind `GwGuard`.
+| Where | Questions |
+|---|---|
+| `GwGuard` (`src/common/guard/gw.guard.ts`), which protects `@InternalController` routes with the `x-gw-api-key` header | Does it reject when the expected key is not configured (item 4)? Is the comparison constant time (item 5)? Can it tell one caller from another (item 3)? |
+| The same guard for gRPC and TCP contexts, and the microservice settings | What does each transport branch return, and is the check on in every environment, including when its variable is not set (item 4)? |
+| `InternalHttpService` (`src/modules/internal-http`) | Which key goes to each client, and what is sent when that client has no key of its own (item 3)? |
+| TLS options of the SQL, Redis, and HTTP clients | Is the certificate verified when TLS is on, including when the variable is not set (item 7)? |
+| `@InternalAuthController` | It puts a route under `internal/` behind a user token, not a service credential: is that what the route needs? |
 
-Check a repo with:
+Find them with:
 
 ```bash
-grep -n "not configured\|x-gw-api-key\|TcpContext\|tcp.auth\|return true" <be repo>/src/common/guard/gw.guard.ts
-grep -rn "apiKey ||" -A1 <be repo>/src/modules/internal-http
-grep -rn "rejectUnauthorized\|REJECT_UNAUTHORIZED" <be repo>/src
+grep -n -i -e "apikey" -e "context" -e "return" <be repo>/src/common/guard/gw.guard.ts
+grep -rn -A1 "apiKey" <be repo>/src/modules/internal-http
+grep -rn -e "rejectUnauthorized" -e "REJECT_UNAUTHORIZED" <be repo>/src
 ```
 
 How transports pass context is in the `be` skill's [microservice transports](../../be/references/microservice-transports.md).

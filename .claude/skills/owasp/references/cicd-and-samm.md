@@ -21,8 +21,6 @@ Source: <https://owasp.org/www-project-top-10-ci-cd-security-risks/>. Look at th
 | CICD-SEC-9 Improper Artifact Integrity Validation | Deploying mutable tags (`latest`, branch slug) instead of a digest; no image signing or provenance; source maps uploaded or served. | A08 |
 | CICD-SEC-10 Insufficient Logging and Visibility | Who changed CI variables or settings, pipeline and registry audit logs, retention. Ask the owner. | A09 |
 
-Observed in the two bases (`aisoft-backend` `12e39182`, `base-web` `594c47c7`; re-verify in the repo you review): both CI files log in with `docker login -u ... -p $CI_REGISTRY_PASSWORD` instead of `--password-stdin` and push a mutable `latest` tag; the BE build passes the npm token as a BuildKit secret (`--secret id=npm_token`) and installs with `npm ci`; the FE Dockerfile runs a plain `yarn install`, and its CI uses `docker:24-dind`.
-
 ## DevSecOps scans
 
 A scan is evidence for what it exercised: a clean run does not prove the code is safe, and a hit is a lead to confirm in the code before it becomes a finding. Proposing a scan is advisory; adding it to `.gitlab-ci.yml` is a separate Task unless a finding requires it.
@@ -40,7 +38,7 @@ A scan is evidence for what it exercised: a clean run does not prove the code is
 - **Tools.** GitLab's built-in security scanning (SAST, Secret Detection, Dependency Scanning, Container Scanning, IaC Scanning, DAST) or open-source equivalents (Semgrep, gitleaks, OSV-Scanner or `npm audit`, Trivy or Grype, Checkov or KICS, ZAP). What GitLab offers, and whether results appear in the MR widget and vulnerability report, depends on its tier and version. The tier does not change any code fix and does not block a proposal: when it is unknown, propose the open-source tools, which run as plain CI jobs on any tier and publish their report as an artifact. A proposal names the job, the stage, the gate, and who triages the results.
 - **Running a scan during a task.** Only when the user approves, on the local checkout, and read-only (no `--fix`, no `npm audit fix`). `npm audit` and OSV-Scanner send the dependency list to an outside service, and image scanners download a vulnerability database; say so when asking. Never upload source code or findings to a hosted scanner. Record the command, tool version, and result as [validation-evidence.md](../../../rules/validation-evidence.md) requires; never run DAST or any active scan against a shared or production environment.
 
-Neither base CI file contains a SAST, secret detection, dependency, container, or IaC scanning job. Check a repo with `grep -ciE 'sast|secret[-_ ]detection|dependency[-_ ]scanning|container[-_ ]scanning|trivy|gitleaks|semgrep|npm audit|yarn audit|sonar' <repo>/.gitlab-ci.yml`; a remote `include:` may add jobs the grep does not show.
+Check which scans a repo already has with `grep -ciE 'sast|secret[-_ ]detection|dependency[-_ ]scanning|container[-_ ]scanning|trivy|gitleaks|semgrep|npm audit|yarn audit|sonar' <repo>/.gitlab-ci.yml`; a remote `include:` may add jobs the grep does not show.
 
 ## SAMM v2
 
