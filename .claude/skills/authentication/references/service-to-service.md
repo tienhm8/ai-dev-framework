@@ -15,23 +15,23 @@ Open when a change touches an internal endpoint (`@InternalController`, `GwGuard
 9. **Service credential lifecycle.** Keys, client secrets, and private keys come from the secret store or protected CI variables, never from source, `example.env` defaults, image layers, or the frontend (13.3.1 [L2]); access to them follows least privilege (13.3.2 [L2]). Document which secrets exist and rotate them on a schedule and after any exposure (13.1.4, 13.3.4 [L3], recommendation). To rotate without downtime, accept the old and the new key for a short overlap.
 10. **Network segmentation (infrastructure, advisory).** Internal routes (`/internal/*`, gRPC and TCP ports, internal Swagger, Redis, databases) are not reachable from the public ingress, and outbound calls go only to allowlisted hosts (13.2.4, 13.2.5 [L2]). Code cannot prove this; ask the owner and report gaps as advisory, unless the code exposes it (for example a public route that forwards to an internal one). Segmentation lowers likelihood; it does not replace items 2 to 4.
 
-## This stack
+## Checks in the repo
 
-Where each control lives in a repo built on `aisoft-backend`, and what to answer from its code. Repos differ, so read the repo under review:
+Repos differ, even when they share a base, so answer from the code of the repo under review:
 
 | Where | Questions |
 |---|---|
-| `GwGuard` (`src/common/guard/gw.guard.ts`), which protects `@InternalController` routes with the `x-gw-api-key` header | Does it reject when the expected key is not configured (item 4)? Is the comparison constant time (item 5)? Can it tell one caller from another (item 3)? |
-| The same guard for gRPC and TCP contexts, and the microservice settings | What does each transport branch return, and is the check on in every environment, including when its variable is not set (item 4)? |
-| `InternalHttpService` (`src/modules/internal-http`) | Which key goes to each client, and what is sent when that client has no key of its own (item 3)? |
-| TLS options of the SQL, Redis, and HTTP clients | Is the certificate verified when TLS is on, including when the variable is not set (item 7)? |
-| `@InternalAuthController` | It puts a route under `internal/` behind a user token, not a service credential: is that what the route needs? |
+| The guard on internal HTTP endpoints | Does it reject when the expected key is not configured (item 4)? Is the comparison constant time (item 5)? Can it tell one caller from another (item 3)? |
+| The same guard for gRPC and TCP contexts, and the transport settings | What does each transport branch return, and is the check on in every environment, including when its variable is not set (item 4)? |
+| The internal HTTP client | Which key goes to each client, and what is sent when that client has no key of its own (item 3)? |
+| TLS options of the database, cache, and HTTP clients | Is the certificate verified when TLS is on, including when the variable is not set (item 7)? |
+| Routes under an internal path that accept a user token | Is a user token what the route needs, or a service credential? |
 
 Find them with:
 
 ```bash
-grep -n -i -e "apikey" -e "context" -e "return" <be repo>/src/common/guard/gw.guard.ts
-grep -rn -A1 "apiKey" <be repo>/src/modules/internal-http
+grep -rnl -i -e "api-key" -e "apiKey" <be repo>/src
+grep -rn -e "getType()" -e "switchToRpc()" <be repo>/src
 grep -rn -e "rejectUnauthorized" -e "REJECT_UNAUTHORIZED" <be repo>/src
 ```
 

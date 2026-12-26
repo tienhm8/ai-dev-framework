@@ -58,7 +58,7 @@ Open the calling component, not only the call site: the page, every form that su
 | API data rendered as HTML or used as a link (`dangerouslySetInnerHTML`, `href`, `window.open`, `src`) | Stored XSS from data an anonymous user submitted | A05; [UI utilities](../../fe/references/ui-utilities.md) (`sanitizeObject`, `src/utils/security.ts`) |
 | A public form (registration, lookup, upload) has no captcha, or the page does not handle `429` | The backend captcha check and rate limit need the page to send the token and show the limit | A06, API6 |
 | Validation only in the form (type, length, file type, file size) | Client checks are UX; the same rule must exist in the backend DTO or upload limits | [DTO validation](../../be/references/dto-validation.md) |
-| A key, token, or internal host hard-coded in the frontend, or a session token in browser storage | Anyone who loads the page can read it | A02 / A04; [OWASP in this stack](owasp-in-this-stack.md) |
+| A key, token, or internal host hard-coded in the frontend, or a session token in browser storage | Anyone who loads the page can read it | A02 / A04; [stack checks](owasp-in-this-stack.md#frontend) |
 
 ## 6. Forms that submit to the route
 

@@ -34,7 +34,7 @@ An amount is shown in full or not at all ([masking formats](sensitive-data.md#2-
 ## 3. Changes to money
 
 - **Maker–checker:** whoever creates an exemption, refund, debt adjustment, or salary change cannot approve it. Approval is a separate endpoint with its own permission and a state check (`authorization` skill, item 7).
-- **Audit every change of an amount:** who, which record, value before and after, reason, approver. A failed audit write blocks the change or is retried until it succeeds; it is never silently dropped (A09 row of the [OWASP map](owasp-in-this-stack.md)).
+- **Audit every change of an amount:** who, which record, value before and after, reason, approver. A failed audit write blocks the change or is retried until it succeeds; it is never silently dropped (A09 row of the [Top 10 map](top10-2025.md)).
 - **Refund declaration** (a bank account entered by the payer): require a signed-in caller, or the OTP flow for public use. Mask the account in every response. Changing the account after submission needs re-verification.
 - **Exports** of debt, fee, or salary lists need their own permission, a row cap, masked bank accounts, and an audit entry.
 

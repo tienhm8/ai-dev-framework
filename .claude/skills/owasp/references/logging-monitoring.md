@@ -41,14 +41,14 @@ Propose rules to the owner, built on the events above: a burst of 401/403 or fai
 
 A short runbook per system: who is on call; how to revoke sessions at the identity provider and rotate service credentials (`SERVER_GW_API_KEY`, client secrets, the npm token) without downtime; how to preserve logs before they rotate; who informs the data owners. The AI does not run any of these steps on a real environment.
 
-## This stack
+## Checks in the repo
 
-Where the mechanisms live in a repo built on `aisoft-backend`, and what to verify there:
+Answer from the code of the repo under review:
 
-- New code logs through `@aisoft/backend-observer`, with OpenTelemetry for trace context. A derived repo may use another logger (`nestjs-pino`, Sentry): use the repo's own mechanism; do not add a second logger. Check with `grep -E '"(@aisoft/backend-observer|nestjs-pino|@sentry/node|@opentelemetry/sdk-node)"' <be repo>/package.json`.
-- Correlation: find which ID the active logger writes (the trace ID, or `x-request-id`), and verify that it reaches internal HTTP, TCP, and queue calls.
-- `AuditLogInterceptor` masks credential keys (`maskSensitive` in `src/modules/audit-log/common/mask-sensitive.ts`: password, token, secret, authorization) and accepts extra keys through `@UseAuditLog`. Name the personal data fields there when a new audited route carries them. Verify what happens to an audit job after its last retry (A09 row of the [OWASP map](owasp-in-this-stack.md)).
-- Token verification failures go through the project logger, without the token or the raw error object (16.2.5).
+- **Logger.** Use the logger the repo already has; do not add a second one. Find it with `grep -nE "observer|pino|winston|sentry|opentelemetry" <be repo>/package.json`.
+- **Correlation.** Find which ID the active logger writes (the trace ID, or `x-request-id`), and verify that it reaches internal HTTP, TCP, and queue calls.
+- **Audit trail.** Find what writes the audit record and which keys it masks. A new audited route that carries personal data names those fields for masking. Verify what happens to an audit record after the last retry (A09 row of the [Top 10 map](top10-2025.md)).
+- **Token verification failures** go through the project logger, without the token or the raw error object (16.2.5).
 
 ## Tests
 

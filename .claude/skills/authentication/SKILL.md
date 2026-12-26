@@ -30,4 +30,4 @@ Standards: classify as `A07:2025` and `API2:2023`; requirements from ASVS 5.0.0 
 
 ## This stack
 
-Backend guards, SSO verification, and what to confirm in `aisoft-backend` are in the NestJS skill's [authentication reference](../be/references/authentication.md); the token-verification and internal-guard patterns to check in a repo are in the [OWASP map](../owasp/references/owasp-in-this-stack.md#patterns-to-check-in-a-repo-derived-from-the-base). Frontend session and permission handling are in the Umi Max skill's [routing and access reference](../fe/references/routing-access.md). Use those instead of restating them here.
+Backend guards, SSO verification, and what to confirm in `aisoft-backend` are in the NestJS skill's [authentication reference](../be/references/authentication.md); the token-verification and internal-guard patterns to check in a repo are in the [stack checks](../owasp/references/owasp-in-this-stack.md#patterns-to-check). Frontend session and permission handling are in the Umi Max skill's [routing and access reference](../fe/references/routing-access.md). Use those instead of restating them here.
