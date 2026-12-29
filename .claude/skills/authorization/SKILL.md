@@ -1,17 +1,35 @@
 ---
 name: authorization
-description: "Design or review defensive authorization: deny by default, per-resource checks on the server, tenant and owner scope, and cross-tenant tests. Use when a change touches roles, permissions, ownership, or data scope."
+description: "Design or review defensive authorization at three levels (function, object, property): deny by default, RBAC for functions and ABAC for records and fields, checks enforced in every service and not only at the gateway, tenant, owner, and resource scope, field-level read and write rules, business-flow state checks, and cross-tenant tests. Maps to OWASP A01:2025, API1/API3/API5:2023, and ASVS 5.0.0 V8. Use when a change touches roles, permissions, ownership, data scope, or which fields a caller may read or change."
 ---
 
 # Authorization
 
-1. Deny by default. A route, action, or query is allowed only by an explicit rule; a missing declaration must not mean allowed. Confirm what the framework does when no rule is declared.
-2. Enforce on the server, per resource. Check the action, the owner, and the tenant or partition for each resource the request names; hiding a control in the UI is not a check.
-3. Apply scope inside the query as well as in a guard: list, count, lookup, update, and delete must all be limited to what the caller may access. Do not trust an identifier or partition selector supplied by the client without verifying the caller's membership.
-4. Grant the least privilege needed. Separate identity from permission, and keep role and permission definitions in one place.
-5. Test with at least two tenants or owners: an allowed caller succeeds, and each cross-scope or under-privileged caller is denied, including for lists and counts. Confirm that a denied write changed nothing.
-6. Choose the response for inaccessible resources deliberately (forbidden or not found) and keep it consistent with the existing contract.
+Standards: classify as `A01:2025` plus `API1:2023` (object), `API3:2023` (property), or `API5:2023` (function); requirements from ASVS 5.0.0 V8 Authorization, with 15.3.1 and 15.3.3 for fields and V2.3 for business flows (target L2; how to cite in the `owasp` skill's [ASVS guide](../owasp/references/asvs-5.md)); fix guidance from the cheat sheets listed at the end.
 
-## This stack
+1. **Deny by default.** A route, action, or query is allowed only by an explicit rule; a missing declaration must not mean allowed. Confirm in the repo's guards what happens when no rule is declared; repos built from the same template may differ ([read the guard chain first](references/escalation-checks.md#1-read-the-guard-chain-first)).
+2. **Every service enforces its own rules, not only the gateway.** An API gateway or reverse proxy, the frontend, or the calling service may filter, but each service checks function, object, and field access itself at its trusted layer (8.3.1), for HTTP, gRPC, TCP, and queue handlers alike. An internal endpoint authenticates the calling service (`authentication` skill, [service-to-service](../authentication/references/service-to-service.md)) and still limits what that service may do. When it acts for a user, it decides with that user's permissions from a verified token, not from a user ID or tenant header the caller sets (8.3.3 [L3], a recommendation at L2).
+3. **Function level (API5, 8.2.1).** Every admin, maintenance, import, bulk, export, and settings action declares who may call it. Internal endpoints are reachable only service-to-service. Each HTTP method on a path has its own rule.
+4. **Object level (API1, 8.2.2).** Check the action, owner, and tenant (or the project's equivalent: branch, unit, workspace) for each record the request names, on the server (8.3.1); hiding a control in the UI is not a check. An unguessable ID is not a check either.
+5. **Scope inside the query** as well as in a guard: list, count, lookup, export, update, and delete are all limited to what the caller may access. Do not trust an identifier or tenant selector from the client without verifying the caller's membership (8.4.1).
+6. **Property level (API3, 8.2.3).** Write: accept only the fields this role may set (DTO allowlist, 15.3.3); fields such as role, status, owner, tenant, approval, and amounts are set by the server or checked per role, never copied from the body. Read: return only the fields this caller may see (15.3.1); no password hashes, tokens, storage keys, internal flags, or other users' personal data. Personal and financial fields are full, masked, or omitted per caller, decided by a scope and not a role ([sensitive data](../owasp/references/sensitive-data.md), [finance](../owasp/references/finance.md)).
+7. **Business flows (2.3.1).** State changes follow the allowed transitions on the server: a caller cannot approve their own request, edit a closed record, or skip a step by calling a later endpoint. Check-then-act on the same record is atomic where a race would matter.
+8. **RBAC and ABAC, least privilege.** Roles (RBAC) decide which functions a caller may use; attributes (owner, tenant, unit, record state, field) decide which records and fields (ABAC). Most rules here need both: "a manager may approve requests of their own unit while the request is pending". Write the rules down per resource (8.1.1 functions and data, 8.1.2 fields) and keep them in one place per service (guard, decorator, policy service), not scattered `if (role === ...)`. Separate identity from permission and grant only what the action needs. A permission or membership change takes effect on the next request, or the token lifetime bounds the delay (8.3.2 [L3], a recommendation). Log denied access (16.3.2).
+9. **Cookie sessions only:** if authentication rides on a cookie, state-changing requests need CSRF protection (SameSite plus a token or origin check). Bearer tokens in the `Authorization` header do not.
+10. **Test with at least two tenants or owners:** an allowed caller succeeds; each cross-scope, under-privileged, and unauthenticated caller is denied, including for lists, counts, and exports; a forbidden field in the body is rejected or ignored; a denied write changed nothing; the same denials hold when the service is called directly, without the gateway, and through its internal or RPC entry points. A role × action × owner matrix keeps this complete.
+11. **Response for inaccessible resources:** choose forbidden or not found deliberately and keep it consistent with the existing contract, without revealing whether the record exists.
 
-Roles, `SystemRoleGuard`, `DataPartitionGuard`, and per-entity partition behavior in `aisoft-backend` are in the NestJS skill's [authentication and partition reference](../be/references/authentication.md); the frontend only hides controls and is described in the Umi Max skill's [routing and access reference](../fe/references/routing-access.md). Use those instead of restating them here.
+## Cheat sheets
+
+[Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) · [Access Control](https://cheatsheetseries.owasp.org/cheatsheets/Access_Control_Cheat_Sheet.html) · [Insecure Direct Object Reference Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html) · [Mass Assignment](https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html) · [Multi Tenant Security](https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html) · [Business Logic Security](https://cheatsheetseries.owasp.org/cheatsheets/Business_Logic_Security_Cheat_Sheet.html) · [Cross-Site Request Forgery Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) · [Authorization Testing Automation](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Testing_Automation_Cheat_Sheet.html) · [Microservices Security](https://cheatsheetseries.owasp.org/cheatsheets/Microservices_Security_Cheat_Sheet.html)
+
+## Load more only when needed
+
+| Need | Open |
+|---|---|
+| Read a repo's guard chain; vertical and horizontal escalation; routes generated by a factory; delegated or impersonated callers | [Escalation checks](references/escalation-checks.md) |
+| Which personal or financial fields each caller sees, masking, public lookups | `owasp` skill: [sensitive data](../owasp/references/sensitive-data.md), [finance](../owasp/references/finance.md) |
+
+## In a project
+
+This skill states principles. The project's roles, guards, and tenant scope are described in the `be` skill's [authentication reference](../be/references/authentication.md); the frontend only hides controls ([routing and access](../fe/references/routing-access.md)). When the project uses another stack, read its code instead.

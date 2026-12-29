@@ -1,20 +1,50 @@
-# OWASP Top 10:2025 in aisoft-backend and base-web
+# Stack checks: web backend and frontend
 
-A map from each category to where to look. It lists what to inspect, not confirmed vulnerabilities, except where an item says it was observed at the reference revision (`aisoft-backend` `5ebe06c7`, `base-web` `d3d0e0b1`). Re-verify before relying on an observation; the code may have changed. Do not run any check against production or real data.
+Patterns that are common in web projects, each with the question to answer and an example search. The questions apply to any stack; the searches are written for a NestJS backend and a React frontend and must be replaced for another stack or another folder layout ([adapting to a project](project-adaptation.md)). What to look for per category is in the [Top 10:2025 map](top10-2025.md) and the [API Top 10:2023 map](api-top10-2023.md); this file only helps to find it in the code.
 
-| Category | Where to look | Observed or to verify |
-|---|---|---|
-| **A01 Broken Access Control** | BE: `@Authorization()` on every controller; `SystemRoleGuard`; `DataPartitionGuard` and the partition scope in queries; `FileService.accessFile` scopes; `@InternalController` and `GwGuard`. FE: route `access` in `config/routes.ts` and `src/access.ts`. | Observed: `SystemRoleGuard` allows a route with no declared roles, and `data-process` endpoints declare none, so any signed-in user can call them. `FileService` has a `TODO` for read authorization. FE route access only hides UI. Verify each new endpoint for guard, role, owner, and partition. ([BE auth](../../be/references/authentication.md), [FE access](../../fe/references/routing-access.md)) |
-| **A02 Security Misconfiguration** | BE: Multer and upload limits, CORS and HTTP setup in `config/http-app.ts`, Swagger exposure, config defaults. FE: `config/config.ts`, `ip.ts`, Dockerfile and Nginx config. | Observed: `app.enableCors()` is called with no options (any origin); JSON and form bodies accept up to 50 MB; no upload size limit in the Multer options; `firstNameField` and `lastNameField` in `config/configuration.ts` read the `SSO_EMAIL_FIELD` variable by mistake, so their env overrides do not work as named; the FE Dockerfile installs without `yarn.lock`. Verify what is exposed in each environment and which defaults ship. |
-| **A03 Software Supply Chain Failures** | Lockfiles (`package-lock.json`, `yarn.lock`), CI build steps, base images, build secrets (the BE build passes an npm token as a build secret). | Verify dependencies come from the lockfile in CI and images; check for new dependencies in a diff. The BE `README` and FE image build differ from the lockfile. |
-| **A04 Cryptographic Failures** | BE: password hashing (`createUserPassword`, `bcryptjs`), JWT and JWKS verification in `SsoService`, TLS options for Redis, secrets in config. FE: tokens in `localStorage`/`sessionStorage`. | Observed: passwords use `bcryptjs` with cost 10 (confirm this meets current policy). The FE writes `partitionCode` and table settings to `localStorage`; lines that stored `token` and `refreshToken` are commented out, so confirm where the session token now lives before assuming it is not in browser storage. Verify algorithms and parameters from code, not from comments. |
-| **A05 Injection** | BE: Mongo query operators built from request input (`condition`/filters passed to repositories), raw SQL in `data-process`, template or string concatenation in queries. FE: `dangerouslySetInnerHTML`, `href`/`window.open` from data. | Verify that user-supplied conditions cannot inject operators the caller should not have; check string-built SQL. FE: use `sanitizeObject` and `src/utils/security.ts`. ([UI utilities](../../fe/references/ui-utilities.md)) |
-| **A06 Insecure Design** | Trust boundaries: internal vs user-facing endpoints, multipart upload completion, import flow atomicity, batch operations with no dry-run. | Observed: multipart completion does not check the caller is the author; imports are not atomic; `data-process` has no dry-run. These are design questions for the owner. ([files](../../be/references/files-and-imports.md), [batch](../../be/references/settings-and-batch-data.md)) |
-| **A07 Authentication Failures** | BE: `JwtAuthGuard`, `JwtSsoGuard` (Keycloak JWKS), session handling in `auth`. FE: OIDC flow in `app.tsx` and the login pages. | Observed: `SsoService.verify` calls `jwtVerify(token, JWKS)` with no `issuer`, `audience`, or `algorithms` options, so those claims are not checked beyond the signature against the JWKS; a failed verification logs the error object to the console. The JWKS is cached in Redis for 4 seconds. `JwtSsoGuard` is commented out of `Authorization()`, which uses `JwtAuthGuard`. Verify which guard protects each route, and revocation. |
-| **A08 Software or Data Integrity Failures** | Uploaded content type and recompression, imports of spreadsheets, CI artifacts and image tags, unsafe deserialization. FE: `utils/socket.ts`. | Observed: `src/utils/socket.ts` connects to a hard-coded external host with the stored token at import; do not import it. Verify uploaded files are checked by content, and that import rows are validated. |
-| **A09 Security Logging and Alerting Failures** | BE: `AuditLogInterceptor` and the audit queue, error filters, `@aisoft/backend-observer` operation and diagnostic records (`BaseLoggerModule` registration commented out). FE: console output, Sentry. | Observed: audit jobs are removed after three failed attempts, so a failed audit write leaves no record. Verify that logs omit tokens and personal data and that security events are recorded. |
-| **A10 Mishandling of Exceptional Conditions** | BE: error filters and `ApiError`, unawaited promises (for example push sending), queue failures. FE: Axios response interceptor, empty and error states. | Observed: `OneSignalService.sendBatch` and `sendNotification` are called without `await`, so failures are unhandled rejections; `MinioService` only logs bucket errors. Verify failure paths return a safe error and do not hide the failure or leak internals. |
+A pattern listed here is not a statement that any repo has it. Run the search in the repo under review, read the code it points to, follow it to where the value is used, and answer the question before reporting. A grep with no result is not proof that the pattern is absent. Do not run any check against production or real data. `<be>` and `<fe>` are the repo paths in `project.yaml`.
 
-## Using the map
+## Patterns to check
 
-Pick the categories relevant to the diff, inspect the listed places, and record findings with location, condition, impact, and mitigation. Report an observation as a finding only after re-checking it in the current code. Findings about the project (rather than the method) go to the owner, not into this skill.
+### Backend
+
+| Pattern | Question to answer | Category; ASVS | Example search |
+|---|---|---|---|
+| Guard chain | Which guards are active on each route, in which order, and what do they do with a route that declares no role? Is the real caller kept when a guard swaps the identity? | A01 / A09, API5; 8.2.1, 16.2.1 | `grep -rnE "UseGuards\(|APP_GUARD" <be>/src`; [escalation checks, sections 1 and 4](../../authorization/references/escalation-checks.md#1-read-the-guard-chain-first) |
+| Routes generated by a factory, a base class, or a CRUD library | Which guard, roles, and body class does each generated route get, including when an option or a DTO is left out? | A01, API3 / API5; 8.2.1, 15.3.3 | `grep -rnE "class \w+ extends \w+\(" <be>/src --include=*.controller.ts` |
+| Token verification options | Are the issuer, audience, and algorithms passed explicitly from configuration? | A07, API2; 9.1.2, 9.2.3 | `grep -rn -A3 -e "jwtVerify(" -e "verifyAsync(" -e "jwt.verify(" <be>/src` |
+| Routes that check a credential in the service (login, OTP, reset, registration) | Is each one rate limited per account, and is the client IP the real one behind the proxy? | A07, API2 / API4; 6.3.1, 4.1.3 | `grep -rnE -e "@Post\(.*login" -e "@Post\(.*reset" -e "@Post\(.*forgot" -e "@Post\(.*register" <be>/src`; `grep -rn "trust proxy" <be>/src` |
+| Internal service credential | Does the guard reject when the key is not configured, does each caller have its own credential, and is every transport covered? | A07 / A01, API2 / API5; 13.2.1, 13.2.2, 16.5.3 | [service-to-service](../../authentication/references/service-to-service.md#checks-in-the-repo) |
+| Queries built from input | Is every value a parameter, and is a client filter limited to allowed fields and operators? | A05; 1.2.4 | `grep -rn -e "\.query(" -e "literal(" -e "\$where" -e "\$regex" <be>/src` |
+| CORS origin | Is the origin fixed or from an allowlist per environment? | A02, API8; 3.4.2 | `grep -rn -A3 -e "enableCors(" -e "cors:" <be>/src` |
+| Body and upload limits | Is the global limit small, with larger limits only on the routes that need them? | A02 / A06, API4; 5.2.1, 15.2.2 | `grep -rnE -e "\bjson\(" -e "\burlencoded\(" -e "fileSize" -e "limit: *[\"'0-9]" <be>/src` |
+| Page size | Does the server cap the page size, whatever the client sends? | A06, API4; 15.2.2 | `grep -rn -i -e "limit" -e "pageSize" <be>/src --include=*pipe*.ts --include=*dto*.ts` |
+| Security headers and rate limit | Which layer sets each: the service, the reverse proxy, or a gateway? Ask the owner about the edge. Per-account limits belong in the service either way | A02 / A07, API4 / API8; 3.4.x, 6.3.1, 2.4.1 | `grep -n -e helmet -e throttler -e rate-limit <be>/package.json`; `grep -rni -e RateLimit -e throttl <be>/src` |
+| TLS certificate verification | Is the certificate verified for database, cache, and HTTP clients in every environment, including when the variable is not set? | A04, API10; 12.3.2, 12.3.4 | `grep -rn -e rejectUnauthorized -e REJECT_UNAUTHORIZED <be>/src` |
+| Personal data returned or logged | Which fields are masked, for which caller, in which outputs? | A01 / A09, API3; 8.2.3, 15.3.1, V14 | [sensitive data](sensitive-data.md) |
+| API docs | Is every documentation path protected or disabled per environment, in the UI and in the raw JSON or YAML form? | A02, API9; 13.4.5 | `grep -rn "SwaggerModule.setup" <be>/src` |
+| Console output | Does any error path write outside the project logger, or write an error object that carries a token? | A09; 16.2.5 | `grep -rn -e "console\.error" -e "console\.log" <be>/src` |
+
+### Frontend
+
+| Pattern | Question to answer | Category; ASVS | Example search |
+|---|---|---|---|
+| HTML and URL sinks | Is HTML from data sanitized, and is a URL from data limited to safe schemes and hosts? | A05; 1.2.1, 1.3.1 | `grep -rn -e dangerouslySetInnerHTML -e "window\.open(" -e "href={" <fe>/src` |
+| Browser storage | Is a token or personal data written there, and is it cleared on logout? | A04; 14.3.1, V14.3 | `grep -rn -e "localStorage" -e "sessionStorage" <fe>/src` |
+| Addresses in code | Does each external host come from configuration, and is it approved before a token is sent to it? | A02 / A08; 13.1.1 | `grep -rnE -e "https?://" -e "wss?://" <fe>/src` |
+| Route access | Is the same rule enforced in the backend? Hiding a page or a button is not a check | A01; 8.3.1 | The route config and access file of the repo; [callers of a route](api-consumers.md) |
+
+Also use the cheat sheet of the framework in use where one exists (for example React Security, Nextjs Security).
+
+### Build and pipeline
+
+| Pattern | Question to answer | Category; ASVS | Example search |
+|---|---|---|---|
+| Lockfile | Is there one lockfile, and does the install step use it in CI and in the image? | A03; 15.2.1 | Lockfiles in the repo root; the install command in the Dockerfile and the CI file |
+| Security scans | Which scans run, and which of them block? | A03 (advisory) | [DevSecOps scans](cicd-and-samm.md#devsecops-scans) |
+
+## Where a result goes
+
+A defect in shared code usually exists in every repo that copied it: when a pattern is confirmed, check the other repos of the project (read-only) and list each affected one with its own location, condition, impact, and mitigation.
+
+Do not write a weakness of a shared template or of a project, or details that identify one, into a security skill, reference, or rule: these files are copied to every project and may be public. It goes into the project's own security report and to the owner of that repo.

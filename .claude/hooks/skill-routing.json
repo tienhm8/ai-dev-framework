@@ -96,10 +96,13 @@
     },
     {
       "id": "security",
-      "pattern": "(?:{HEAD}|{LINE}|{SEP})(?:security|sec)\\s*:|(?<![\\w])(?:security\\s+review|review\\s+(?:bảo\\s+mật|security)|rà\\s+soát\\s+bảo\\s+mật|kiểm\\s+tra\\s+bảo\\s+mật)(?![\\w])",
+      "pattern": "(?:{HEAD}|{LINE}|{SEP})(?:security|sec|owasp)\\s*:|(?<![\\w])(?:security\\s+(?:review|audit)|review\\s+(?:bảo\\s+mật|security)|rà\\s+soát\\s+bảo\\s+mật|kiểm\\s+tra\\s+bảo\\s+mật|đánh\\s+giá\\s+bảo\\s+mật)(?![\\w])",
       "segment": true,
       "skills": ["owasp"],
-      "notes": ["Add `authentication` / `authorization` only if the scope touches login/token or permissions/tenant; with a diff or PR also load `code-review`."]
+      "notes": [
+        "Add `authentication` / `authorization` only if the scope touches login/token or permissions/tenant; with a diff or PR also load `code-review`.",
+        "Classify with OWASP Top 10:2025 (+ API Security Top 10:2023 for endpoints), verify against ASVS 5.0.0 (L2 unless the project sets another level), take fixes from the Cheat Sheet Series; SAMM and the CI/CD Top 10 are advisory only."
+      ]
     },
     {
       "id": "code:",
@@ -176,9 +179,9 @@
       },
       {
         "id": "authentication",
-        "pattern": "(?<![\\w-])(?:đăng\\s+nhập|login|jwt|keycloak|sso|refresh\\s+token|access\\s+token|phiên\\s+đăng\\s+nhập|session\\s+(?:timeout|hết\\s+hạn|expir\\w*))(?![\\w-])",
+        "pattern": "(?<![\\w-])(?:đăng\\s+nhập|login|jwt|keycloak|sso|refresh\\s+token|access\\s+token|phiên\\s+đăng\\s+nhập|session\\s+(?:timeout|hết\\s+hạn|expir\\w*)|mtls|mutual\\s+tls|service[\\s-]to[\\s-]service|giữa\\s+các\\s+(?:service|dịch\\s+vụ)|internal\\s+(?:api|endpoint)|api\\s+nội\\s+bộ)(?![\\w-])",
         "skills": ["authentication"],
-        "note": "Only when changing the login/token/session mechanism, not when merely calling an API that already has a guard."
+        "note": "Only when changing the login/token/session mechanism or how services authenticate each other (internal key, mTLS, TLS between services), not when merely calling an API that already has a guard."
       },
       {
         "id": "authorization",
@@ -188,7 +191,7 @@
       },
       {
         "id": "owasp",
-        "pattern": "(?<![\\w-])(?:upload|tải\\s+lên|import\\s+(?:excel|csv|file)|dangerouslysetinnerhtml|redirect|cors|swagger|dockerfile|(?:nâng|upgrade|bump|thêm)\\s+(?:version|phiên\\s+bản|dependency|thư\\s+viện|package)|nâng\\s+\\S+\\s+lên\\s+v?\\d|pii|mã\\s+hóa\\s+(?:dữ\\s+liệu|mật\\s+khẩu)|(?:băm|hash)\\s+(?:mật\\s+khẩu|password))(?![\\w-])",
+        "pattern": "(?<![\\w-])(?:upload|tải\\s+lên|import\\s+(?:excel|csv|file)|dangerouslysetinnerhtml|redirect|cors|swagger|dockerfile|(?:nâng|upgrade|bump|thêm)\\s+(?:version|phiên\\s+bản|dependency|thư\\s+viện|package)|nâng\\s+\\S+\\s+lên\\s+v?\\d|pii|mã\\s+hóa\\s+(?:dữ\\s+liệu|mật\\s+khẩu)|(?:băm|hash)\\s+(?:mật\\s+khẩu|password)|rate[\\s-]?limit\\w*|throttl\\w*|brute[\\s-]?force|ssrf|idor|bola|bopla|bfla|mass\\s+assignment|xss|csrf|helmet|gitlab-ci(?:\\.yml)?|github\\s+actions?|\\.npmrc|owasp|asvs|devsecops|sast|dast|sca|sbom|secret[\\s-]scan\\w*|container[\\s-]scan\\w*|image[\\s-]scan\\w*|iac[\\s-]scan\\w*|pentest\\w*|penetration\\s+test\\w*|audit\\s+trail|correlation[\\s-]?id|centralized\\s+logging|log\\s+tập\\s+trung|incident\\s+response)(?![\\w-])",
         "skills": ["owasp"],
         "note": "Only for the cases in the security table of .claude/rules/skill-routing.md; routine CRUD or DTO validation does not need `owasp`."
       }
