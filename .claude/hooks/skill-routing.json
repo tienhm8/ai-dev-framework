@@ -24,7 +24,10 @@
       "pattern": "(?:{HEAD}|{LINE}|{SEP})be\\s*:",
       "segment": true,
       "skills": ["be"],
-      "notes": ["Add `testing` only when writing or running tests."]
+      "notes": [
+        "`be` step 1: in a repo built from aisoft-backend, also load `aisoft-backend-coding` when it is installed.",
+        "Add `testing` only when writing or running tests."
+      ]
     },
     {
       "id": "fe:",

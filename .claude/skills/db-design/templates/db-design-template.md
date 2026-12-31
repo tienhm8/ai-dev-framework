@@ -21,7 +21,7 @@ Write "Có" only for a path you have read. An existing table that must change go
 ### `<table name>`: <purpose, traced to `Dòng N`>
 | Column | Type | Null | Default | Constraint | Source (`Dòng N` / Qn) | Sensitive |
 |---|---|---|---|---|---|---|
-| _id | uuid | Không | Không có (UUIDv7 do ứng dụng sinh, `@UuidPrimaryKey`) | PK | Quy ước repo | Không |
+| _id | <uuid hoặc varchar, theo decorator khóa của repo> | Không | Không có (ứng dụng sinh, `@UuidPrimaryKey` / `@StrV7Uuid` / `@StrObjectId`) | PK | Quy ước repo | Không |
 | <entity>Id | uuid | | | FK → `"<Bảng>"("_id")` ON DELETE ... | | |
 
 - Keys, relations, and `ON DELETE`:
