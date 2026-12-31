@@ -11,7 +11,17 @@ Open when a change touches a repository, model, query operator, transaction, or 
 
 ## Primary key `_id`
 
-Project decision (2026-12-07, replaces the 2026-12-06 `id BIGINT` and ObjectId-in-PostgreSQL conventions): every table keeps the key `_id`. Do not rename it to `id` and do not add an `id` alias.
+**Choose by what the repo has** in `src/common/constant/constant.ts`, and never change the key type of a table that already exists:
+
+| Repo exports | New PostgreSQL table | Column type of `_id` and of `<entity>Id` |
+|---|---|---|
+| `UuidPrimaryKey` | `@UuidPrimaryKey()` | `uuid`; the rest of this section applies |
+| `StrV7Uuid` (current Base) | `@StrV7Uuid()` | String (`varchar`), value a UUIDv7 |
+| Only `StrObjectId` (older Base) | `@StrObjectId()` | String (`varchar`), ObjectId value |
+
+A foreign key always has the type of the `_id` it points to, including a reference from a new table to an older one. The rules on `:id`, `ma`, and the DTO apply to all three; `uuid` columns, `isUuidId`, and `newUuidId` apply only to the first.
+
+Project decision for repos with `UuidPrimaryKey` (2026-12-07, replaces the 2026-12-06 `id BIGINT` and ObjectId-in-PostgreSQL conventions): every table keeps the key `_id`. Do not rename it to `id` and do not add an `id` alias.
 
 - Every entity implements `BaseEntity` (`common/interface/base-entity.interface.ts`), whose key is `_id: string`. On a PostgreSQL model declare it with `@UuidPrimaryKey()` (`common/constant/constant.ts`): column type `UUID`, value a **UUIDv7** generated in Node (`uuid` v7, or `newUuidId()`), not by the database. Do not use `autoIncrement`/identity, a UUIDv4, or a database `DEFAULT` (PostgreSQL 15 has no `uuidv7()`). A seeder or a hand-written `INSERT` passes `_id` itself. A MongoDB schema (AuditLog) declares `_id` with `@MongoObjectId()` (ObjectId string, 24 hex characters).
 - A column that refers to another record is named `<entity>Id` in camelCase (for example `nguonThuId`, `chinhSachId`) and has the same type as the target `_id`: `uuid`, Sequelize `DataType.UUID`. In a migration, declare the foreign key explicitly (`"userId" uuid NOT NULL REFERENCES "User" ("_id") ON DELETE RESTRICT`, as in `sequelize/migrations/20261207000000-khoi-tao-schema.js`), and index the column when it is joined or filtered. A reference to a MongoDB document (or from MongoDB to PostgreSQL, such as `AuditLog.uId`) is a plain string with no foreign key.

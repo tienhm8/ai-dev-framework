@@ -19,6 +19,7 @@ ai-dev-framework/                       ◄ Repo gốc của framework (dùng ch
 │   │   └── validation-evidence.md      ◄ Cách ghi nhận và báo cáo kết quả kiểm tra
 │   └── skills/                         ◄ Kho kiến thức chuẩn hóa từ các repo Base
 │       ├── be/  fe/                    ◄ Base BE (NestJS) / FE (Umi Max), kèm references/
+│       ├── aisoft-backend-coding/      ◄ Skill nội bộ lấy từ repo handbook, không commit; cài bằng sync-handbook.py, `be` tự nạp khi có
 │       ├── db-design/ db-migration/    ◄ Thiết kế & migration database
 │       ├── postgresql/ mongodb/ redis/ ◄ Skill theo database engine của dự án
 │       ├── authentication/ authorization/ owasp/   ◄ Bảo mật, chỉ load khi cần: Top 10:2025, API Top 10:2023, ASVS 5.0.0, dữ liệu nhạy cảm, tài chính, service-to-service, leo thang quyền (kèm template báo cáo)
@@ -40,6 +41,7 @@ ai-dev-framework/                       ◄ Repo gốc của framework (dùng ch
 ├── scripts/                            ◄ Công cụ tự động hóa
 │   ├── init-project.py                 ◄ Khởi tạo cấu trúc dự án mới (không clone repo code)
 │   ├── sync-srs.py                     ◄ Phân tích .xlsx ➜ .md + trích ảnh vào raws/assets/
+│   ├── sync-handbook.py                ◄ Cài/cập nhật skill aisoft-backend-coding từ repo handbook (private)
 │   └── sync-framework.py               ◄ Đẩy skill & template mới từ framework xuống các dự án
 └── projects/                           ◄ Chứa toàn bộ dự án thật (framework gitignore thư mục này)
     └── fin-acc/                        ◄ Ví dụ: dự án Tài chính - Kế toán (mở thư mục này trong VSCode)

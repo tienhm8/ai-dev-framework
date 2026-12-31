@@ -18,6 +18,11 @@ venv/
 CLAUDE.local.md
 .claude/worktrees/
 
+# Skill nội bộ lấy từ repo handbook private (scripts/sync-handbook.py).
+# Repo framework này công khai: không commit bản cài và URL nguồn.
+.claude/skills/aisoft-backend-coding/
+.claude/handbook.local.json
+
 # File tạm của Excel/LibreOffice
 ~$*
 .~lock.*

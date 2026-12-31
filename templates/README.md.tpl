@@ -11,7 +11,7 @@ Hook `UserPromptSubmit` đọc `.claude/hooks/skill-routing.json` bắt buộc C
 | `commit` / `push`, `tạo commit`, `tạo branch` / `tạo nhánh`, `push code` / `đẩy nhánh` | `commit` |
 | `hotfix`, `rebase`, `cherry-pick`, `resolve conflict`, `merge develop`, `tạo release` / `tạo tag` | `commit` (mở `references/gitflow.md`; AI không merge, không tạo tag) |
 | `tạo pr` / `tạo mr` / `tạo pull request` / `tạo merge request` | `pr-create` (PR/MR của chính mình, luôn ở trạng thái Draft) |
-| `be:` | `be` |
+| `be:` | `be` (tự nạp thêm `aisoft-backend-coding` nếu đã cài và repo dựng từ aisoft-backend) |
 | `fe:` | `fe` |
 | `review:` / `review code` / `review diff` / `review thay đổi` / `review nhánh` / `review <URL>` / `review pr` / `review mr` / `review pull request` / `review merge request` | `code-review` (+ `pr-review` nếu prompt nhắc đến PR/MR hoặc có link `/pull/`, `/merge_requests/`; cụm `tạo PR` không tính) |
 | `db:` / `database:` | `db-design` + skill của database engine (`postgresql` / `mongodb` / `redis`) |

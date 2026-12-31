@@ -2,6 +2,8 @@
 
 Use for a diff in the backend. Check only the items the diff touches. Detail for each is in the NestJS skill.
 
+If the repo is built from aisoft-backend and the `aisoft-backend-coding` skill is installed, also use its `review-checklist.md`; the `be` skill says which source wins and how to handle an older Base version.
+
 ## Wiring and layering
 - The new or changed repository is bound with `RepositoryProvider(Entity.X, Impl)` and injected with `@InjectRepository(Entity.X)`, and the bound class is the adapter that is actually active. A SQL or Mongo file that is not bound does nothing. ([repository pattern](../../be/references/controller-service-repository.md))
 - The controller holds no business rules or ORM calls; the service owns the use case and transaction boundary; providers are exported only if another module needs them.
